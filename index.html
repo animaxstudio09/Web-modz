@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MODZ PRO</title>
+<style>
+:root{--g:linear-gradient(135deg,#7c3aed,#3b82f6);--t:#ece9ff;--m:#9b96c0}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.6 system-ui,sans-serif;background:radial-gradient(circle at 15% 0,#2a1463,transparent 45%),radial-gradient(circle at 90% 15%,#10285e,transparent 40%),#0a0816;color:var(--t);min-height:100vh;padding-bottom:64px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;flex-wrap:wrap;gap:10px}
+nav b{font-size:1.3rem;background:var(--g);-webkit-background-clip:text;color:transparent;cursor:pointer}
+main{max-width:900px;margin:auto;padding:16px 5vw}
+.card{background:#ffffff0f;border:1px solid #ffffff1f;backdrop-filter:blur(14px);border-radius:16px;padding:18px;margin:14px 0}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;margin:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}.ghost{background:none;border:1px solid #fff3}
+input,textarea,select{width:100%;padding:10px;margin:6px 0 12px;border-radius:10px;border:1px solid #fff2;background:#0007;color:var(--t);font:inherit}
+label,.m{color:var(--m);font-size:.9rem}h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.1;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.grid b{font-size:1.8rem;display:block}
+.cover{height:150px;background:var(--g) center/cover;border-radius:16px}
+.logo{width:84px;height:84px;border-radius:50%;border:3px solid #0a0816;margin:-42px 0 0 18px;background:#222 center/cover}
+.task{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #fff1;flex-wrap:wrap}
+.ok{color:#4ade80}.ad{display:block;margin:12px 0;border-radius:12px;overflow:hidden}.ad img{width:100%;display:block}
+.bar{background:var(--g);text-align:center;padding:8px}
+footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:14px;background:#0a0816ee;border-top:1px solid #fff2;color:var(--m);z-index:9}
+</style></head><body>
+<nav><b onclick="location.hash='#/'">MODZ PRO</b><div id="nav"></div></nav><main id="app"></main><footer>Made by Modz Pro</footer>
+<script>
+(function(){var el=document.getElementById('app');el.innerHTML='<p style="padding:24px;color:#9b96c0">Loading…</p>';
+setTimeout(function(){if(!window.__ok)el.innerHTML='<div style="max-width:520px;margin:10vh auto;padding:20px;border:1px solid #fff3;border-radius:14px;color:#ece9ff"><h2>Could not start</h2><p style="color:#9b96c0;margin-top:10px">The Firebase scripts did not load. This usually means the file is open inside a preview or app that blocks outside scripts. Open it in Chrome from your Vercel link or from http://localhost, then reload.</p><p style="color:#9b96c0;margin-top:10px">Address type: '+location.protocol+'</p></div>'},4000);
+addEventListener('error',function(e){if(!window.__ok)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;bottom:56px;background:#7f1d1d;color:#fff;padding:8px;border-radius:8px;z-index:99;font-size:12px';d.textContent='Error: '+e.message;document.body.append(d)})})();
+</script>
+<script type="module">
+window.__ok=1;
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import*as A from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import*as S from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+// 1) Paste your Firebase web config here (public by design)
+const app=initializeApp({apiKey:"AIzaSyBp1E5eZHdrul_QS4kLShy1z7K76cB9-L4",authDomain:"web-modz.firebaseapp.com",projectId:"web-modz",storageBucket:"web-modz.firebasestorage.app",messagingSenderId:"336144478448",appId:"1:336144478448:web:394d2f27d4e7eeeba99235"});
+const auth=A.getAuth(app),db=S.getFirestore(app),{doc,getDoc,setDoc,updateDoc,deleteDoc,collection,query,where,getDocs,serverTimestamp:ts,increment}=S;
+const $=s=>document.querySelector(s),root=$('#app');
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a))x==='class'?e.className=v:x.startsWith('on')?e[x]=v:e.setAttribute(x,v);k.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c??'')));return e};
+const safe=u=>{try{const p=new URL(u);return/^https?:$/.test(p.protocol)?p.href:'#'}catch{return'#'}};
+const css=u=>`url("${safe(u).replace(/["()\\]/g,'')}")`,hex=c=>/^#[0-9a-f]{6}$/i.test(c);
+const val=id=>document.getElementById(id).value.trim();
+const F=(id,l,v='',t='input')=>[h('label',{},l),h(t,{id,value:v})];
+const real=()=>auth.currentUser&&!auth.currentUser.isAnonymous;
+async function ads(place,el){try{const s=await getDocs(query(collection(db,'advertisements'),where('active','==',true),where('placement','==',place)));const n=Date.now();
+ s.forEach(d=>{const a=d.data();if(a.start&&a.start.toMillis()>n||a.end&&a.end.toMillis()<n)return;el.append(h('a',{class:'ad',href:safe(a.url),target:'_blank',rel:'noopener sponsored'},h('img',{src:safe(a.image),alt:a.name||'Ad'})))})}catch{}}
+async function settings(){try{const s=(await getDoc(doc(db,'platformSettings','main'))).data()||{};
+ if(s.announcement&&!$('.bar'))document.body.prepend(h('div',{class:'bar'},s.announcement));return s}catch{return{}}}
+function navbar(){$('#nav').replaceChildren(...(real()?[h('a',{class:'btn ghost',href:'#/dash'},'Dashboard'),h('button',{class:'btn ghost',onclick:()=>A.signOut(auth).then(()=>location.hash='#/')},'Log out')]:[]))}
+const login=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).then(()=>location.hash='#/dash').catch(e=>alert(e.message));
+
+
+const emsg=c=>({'auth/email-already-in-use':'This email is already registered. Log in instead.','auth/weak-password':'Password must be at least 6 characters.','auth/invalid-email':'Enter a valid email address.','auth/invalid-credential':'Wrong email or password.','auth/missing-password':'Enter your password.','auth/operation-not-allowed':'Email/Password sign-in is not enabled in Firebase yet.'})[c]||'Something went wrong. Try again.';
+function authBox(){let reg=true;const box=h('div',{class:'card',style:'max-width:420px'}),pw=()=>document.getElementById('pw').value;
+ const draw=()=>box.replaceChildren(h('h2',{},reg?'Create your account':'Log in'),
+  ...(reg?[h('label',{},'Name'),h('input',{id:'nm',autocomplete:'name'})]:[]),h('label',{},'Email'),h('input',{id:'em',type:'email',autocomplete:'email'}),h('label',{},'Password (at least 6 characters)'),h('input',{id:'pw',type:'password',autocomplete:reg?'new-password':'current-password'}),
+  h('button',{class:'btn',onclick:async()=>{try{const e=val('em');if(reg){const n=val('nm');if(!n)return alert('Enter your name');const c=await A.createUserWithEmailAndPassword(auth,e,pw());await A.updateProfile(c.user,{displayName:n.slice(0,60)})}else await A.signInWithEmailAndPassword(auth,e,pw());location.hash='#/dash';route()}catch(x){alert(emsg(x.code))}}},reg?'Register':'Log in'),
+  h('button',{class:'btn ghost',onclick:login},'Continue with Google'),
+  h('p',{class:'m',style:'margin-top:10px'},reg?'Already have an account? ':'New here? ',h('a',{href:'#/',style:'color:#a78bfa;cursor:pointer',onclick:e=>{e.preventDefault();reg=!reg;draw()}},reg?'Log in':'Register')),
+  ...(reg?[]:[h('p',{class:'m'},h('a',{href:'#/',style:'color:#a78bfa',onclick:async e=>{e.preventDefault();try{await A.sendPasswordResetEmail(auth,val('em'));alert('Password reset email sent.')}catch(x){alert(emsg(x.code))}}},'Forgot password?'))]));
+ draw();return box}
+// ---------- Home ----------
+function home(){const ad=h('div');root.replaceChildren(h('h1',{},'Share your content. Grow with every unlock.'),h('p',{class:'m'},'Create a branded page, add tasks, and lock your downloads until visitors complete them.'),
+ h('p',{style:'margin-top:18px'},real()?h('a',{class:'btn',href:'#/dash'},'Open dashboard'):authBox()),ad);ads('homepage',ad)}
+
+// ---------- Dashboard ----------
+async function dash(){if(!real())return location.hash='#/';const u=auth.currentUser,c=await getDoc(doc(db,'creators',u.uid));
+ if(!c.exists())return root.replaceChildren(h('div',{class:'card'},h('h2',{},'Pick your username'),...F('un','Username (a-z, 0-9, _; 3-20)'),...F('br','Brand name'),
+  h('button',{class:'btn',onclick:async()=>{const n=val('un').toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(n))return alert('Invalid username');
+   const s=await settings();if(s.registrationOpen===false)return alert('Registration is closed');
+   try{await setDoc(doc(db,'usernames',n),{uid:u.uid});await setDoc(doc(db,'creators',u.uid),{username:n,brand:val('br').slice(0,60),bio:'',views:0,status:'active',createdAt:ts()});
+    await setDoc(doc(db,'users',u.uid),{email:u.email,name:u.displayName,photo:u.photoURL,createdAt:ts()},{merge:true});dash()}catch{alert('Username already taken')}}},'Create my page')));
+ const d=c.data(),items=(await getDocs(query(collection(db,'lockedContent'),where('uid','==',u.uid)))).docs.map(x=>({id:x.id,...x.data()}));
+ const sum=k=>items.reduce((a,i)=>a+(i[k]||0),0),link=`${location.origin}${location.pathname}#/c/${d.username}`,tl=h('div');
+ const addT=()=>{if(tl.children.length>=3)return alert('Max 3 tasks');tl.append(h('div',{class:'task'},h('input',{placeholder:'Task title',class:'tt'}),h('input',{placeholder:'https://…',class:'tu'}),h('select',{class:'ty'},...['youtube','telegram','website','sponsor','read'].map(x=>h('option',{value:x},x)))))};addT();
+ const st=(l,n)=>h('div',{class:'card'},h('b',{},n),h('span',{class:'m'},l));
+ root.replaceChildren(
+  h('div',{class:'card'},h('h2',{},'Overview'),h('p',{class:'m'},'Your page:'),h('a',{href:link},link)),
+  h('div',{class:'grid'},st('Page views',d.views||0),st('Content items',items.length),st('Unlock attempts',sum('attempts')),st('Successful unlocks',sum('unlocks'))),
+  h('div',{class:'card'},h('h2',{},'Branding'),...F('b2','Brand name',d.brand),...F('bio','Description',d.bio||'','textarea'),...F('logo','Logo image URL',d.logo||''),...F('cover','Cover image URL',d.cover||''),...F('c1','Gradient color 1',d.bg1||'#7c3aed'),...F('c2','Gradient color 2',d.bg2||'#3b82f6'),...F('promo','Promotional text',d.promo||''),...F('links','Social links (one https URL per line)',(d.links||[]).join('\n'),'textarea'),
+   h('button',{class:'btn',onclick:async()=>{await updateDoc(doc(db,'creators',u.uid),{username:d.username,brand:val('b2').slice(0,60),bio:val('bio').slice(0,500),logo:val('logo'),cover:val('cover'),bg1:hex(val('c1'))?val('c1'):'#7c3aed',bg2:hex(val('c2'))?val('c2'):'#3b82f6',promo:val('promo').slice(0,200),links:val('links').split('\n').map(x=>x.trim()).filter(x=>/^https?:\/\//.test(x)).slice(0,8)});alert('Saved')}},'Save branding')),
+  h('div',{class:'card'},h('h2',{},'Add locked content'),...F('ct','Title'),...F('cd','Short description'),...F('cu','Secret link (download / video / file URL)'),h('h3',{},'Promotional tasks'),tl,h('button',{class:'btn ghost',onclick:addT},'Add task'),
+   h('button',{class:'btn',onclick:async()=>{const tasks=[...tl.children].map((r,i)=>({id:'t'+i,title:r.querySelector('.tt').value.trim().slice(0,80),url:safe(r.querySelector('.tu').value.trim()),type:r.querySelector('.ty').value})).filter(x=>x.title&&x.url!=='#');
+    if(!val('ct')||safe(val('cu'))==='#'||!tasks.length)return alert('Add a title, a valid secret link and at least one task');
+    const ref=doc(collection(db,'lockedContent'));await setDoc(ref,{uid:u.uid,title:val('ct').slice(0,100),desc:val('cd').slice(0,300),tasks,status:'active',attempts:0,unlocks:0,createdAt:ts()});
+    await setDoc(doc(db,'lockedContent',ref.id,'private','secret'),{url:safe(val('cu'))});dash()}},'Publish content')),
+  h('div',{class:'card'},h('h2',{},'My content'),...(items.length?items.map(i=>h('div',{class:'task'},h('span',{},i.title),h('span',{class:'m'},`${i.unlocks||0} unlocks`),
+   h('button',{class:'btn ghost',onclick:async()=>{if(confirm('Delete this content?')){await deleteDoc(doc(db,'lockedContent',i.id,'private','secret'));await deleteDoc(doc(db,'lockedContent',i.id));dash()}}},'Delete'))):[h('p',{class:'m'},'No content yet. Add your first locked item above.')])))}
+
+// ---------- Creator landing page + unlock ----------
+async function creator(name){if(!auth.currentUser)await A.signInAnonymously(auth);
+ const n=await getDoc(doc(db,'usernames',name.toLowerCase()));if(!n.exists())return root.replaceChildren(h('h1',{},'Page not found'));
+ const uid=n.data().uid,cs=await getDoc(doc(db,'creators',uid)),c=cs.data();if(c.status==='suspended')return root.replaceChildren(h('h1',{},'Page unavailable'));
+ updateDoc(doc(db,'creators',uid),{views:increment(1)}).catch(()=>{});
+ if(hex(c.bg1)&&hex(c.bg2))document.documentElement.style.setProperty('--g',`linear-gradient(135deg,${c.bg1},${c.bg2})`);
+ const cover=h('div',{class:'cover'}),logo=h('div',{class:'logo'});if(c.cover)cover.style.backgroundImage=css(c.cover);if(c.logo)logo.style.backgroundImage=css(c.logo);
+ const ad=h('div');root.replaceChildren(cover,logo,h('h1',{style:'font-size:2rem'},c.brand),h('p',{class:'m'},c.bio||''),c.promo?h('div',{class:'card'},c.promo):'',
+  h('p',{},...(c.links||[]).map(l=>h('a',{class:'btn ghost',href:safe(l),target:'_blank',rel:'noopener'},new URL(l).hostname))),ad);ads('landing',ad);
+ const items=await getDocs(query(collection(db,'lockedContent'),where('uid','==',uid),where('status','==','active')));
+ if(items.empty)root.append(h('p',{class:'m'},'Nothing here yet.'));items.forEach(x=>root.append(card(x.id,x.data())))}
+function card(id,c){const me=auth.currentUser.uid,done=new Set(),res=h('div'),prog=h('span',{class:'m'},`0/${c.tasks.length} tasks`);
+ const ub=h('button',{class:'btn',disabled:'true'},'Unlock content');
+ ub.onclick=async()=>{ub.disabled=true;updateDoc(doc(db,'lockedContent',id),{attempts:increment(1)}).catch(()=>{});
+  try{const s=await getDoc(doc(db,'lockedContent',id,'private','secret'));res.replaceChildren(h('p',{class:'ok'},'Unlocked!'),h('a',{class:'btn',href:safe(s.data().url),target:'_blank',rel:'noopener'},'Open content'));updateDoc(doc(db,'lockedContent',id),{unlocks:increment(1)}).catch(()=>{})}
+  catch{res.textContent='Finish all tasks first.';ub.disabled=false}};
+ const rows=c.tasks.map(t=>{const ref=doc(db,'taskCompletions',`${me}_${id}_${t.id}`),msg=h('span',{class:'m'}),b=h('button',{class:'btn ghost'},'Start');
+  const finish=()=>{done.add(t.id);b.replaceWith(h('span',{class:'ok'},'Visited ✓'));prog.textContent=`${done.size}/${c.tasks.length} tasks`;if(done.size>=c.tasks.length)ub.removeAttribute('disabled')};
+  getDoc(ref).then(s=>{if(s.exists()&&s.data().done)finish()}).catch(()=>{});
+  b.onclick=async()=>{b.disabled=true;try{try{await setDoc(ref,{uid:me,cid:id,tid:t.id,startedAt:ts(),done:false})}catch{}
+   window.open(safe(t.url),'_blank','noopener');let s=10;const iv=setInterval(()=>{msg.textContent=`Wait ${s}s`;if(s--<=0){clearInterval(iv);msg.textContent='';b.disabled=false;b.textContent='Continue';
+    b.onclick=async()=>{b.disabled=true;try{const cur=(await getDoc(ref)).data();await updateDoc(ref,{uid:me,cid:id,tid:t.id,startedAt:cur.startedAt,done:true,doneAt:ts()});finish()}catch{msg.textContent='Please wait a few more seconds, then try again.';b.disabled=false}}}},1000)}catch(e){msg.textContent='Error, try again';b.disabled=false}};
+  return h('div',{class:'task'},h('span',{},`${t.title} `,h('small',{class:'m'},`(${t.type}: visit the link, then continue)`)),h('span',{},msg,b))});
+ return h('div',{class:'card'},h('h2',{},c.title),h('p',{class:'m'},c.desc||''),...rows,prog,h('p',{},ub),res)}
+
+// ---------- Router ----------
+async function route(){navbar();settings();const p=location.hash.replace(/^#\/?/,'');
+ try{if(p.startsWith('c/'))await creator(decodeURIComponent(p.slice(2)));else if(p==='dash')await dash();else home()}catch(e){root.replaceChildren(h('p',{class:'m'},'Something went wrong. Please refresh.'))}}
+addEventListener('hashchange',route);route();A.onAuthStateChanged(auth,()=>route());
+if(app.options.apiKey==='YOUR_API_KEY')document.body.prepend(h('div',{class:'bar'},'Setup needed: paste your Firebase config near the top of this file (search for YOUR_API_KEY). Login and saving will not work until then.'));
+</script>
+<!--
+FIRESTORE RULES (Firebase Console > Firestore > Rules). Enable Google + Anonymous sign-in. Vercel: upload this file as index.html.
+The 10-second countdown and task checks are enforced by these rules (server-side), so locked links cannot be read early. Max 3 tasks per content.
+
+rules_version='2';
+service cloud.firestore{match /databases/{d}/documents{
+ function me(){return request.auth!=null&&request.auth.token.firebase.sign_in_provider!='anonymous';}
+ function root(){return /databases/$(d)/documents;}
+ match /users/{u}{allow read,write:if me()&&request.auth.uid==u;}
+ match /usernames/{n}{allow read:if true;allow create:if me()&&request.resource.data.uid==request.auth.uid&&n.matches('[a-z0-9_]{3,20}');}
+ match /creators/{u}{allow read:if true;
+  allow create:if me()&&request.auth.uid==u&&get(/databases/$(d)/documents/usernames/$(request.resource.data.username)).data.uid==u;
+  allow update:if (me()&&request.auth.uid==u&&request.resource.data.username==resource.data.username&&request.resource.data.status==resource.data.status&&request.resource.data.views==resource.data.views)
+   ||request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views']);}
+ match /lockedContent/{id}{allow read:if true;allow create:if me()&&request.resource.data.uid==request.auth.uid&&request.resource.data.tasks.size()<=3;
+  allow delete:if me()&&resource.data.uid==request.auth.uid;
+  allow update:if (me()&&resource.data.uid==request.auth.uid)||request.resource.data.diff(resource.data).affectedKeys().hasOnly(['attempts','unlocks']);
+  match /private/{s}{
+   function ok(i){return exists(/databases/$(d)/documents/taskCompletions/$(request.auth.uid+'_'+id+'_t'+i))&&get(/databases/$(d)/documents/taskCompletions/$(request.auth.uid+'_'+id+'_t'+i)).data.done==true;}
+   function n(){return get(/databases/$(d)/documents/lockedContent/$(id)).data.tasks.size();}
+   function own(){return me()&&get(/databases/$(d)/documents/lockedContent/$(id)).data.uid==request.auth.uid;}
+   allow write:if own();
+   allow read:if own()||(request.auth!=null&&ok(0)&&(n()<2||ok(1))&&(n()<3||ok(2)));}}
+ match /taskCompletions/{k}{allow read:if request.auth!=null&&resource.data.uid==request.auth.uid;
+  allow create:if request.auth!=null&&request.resource.data.uid==request.auth.uid&&k==request.auth.uid+'_'+request.resource.data.cid+'_'+request.resource.data.tid&&request.resource.data.startedAt==request.time&&request.resource.data.done==false;
+  allow update:if request.auth!=null&&resource.data.uid==request.auth.uid&&resource.data.done==false&&request.resource.data.done==true&&request.resource.data.startedAt==resource.data.startedAt&&request.time>=resource.data.startedAt+duration.value(10,'s');}
+ match /advertisements/{a}{allow read:if resource.data.active==true;}
+ match /platformSettings/{s}{allow read:if true;}
+}}
+-->
+</body></html>
