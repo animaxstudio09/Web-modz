@@ -42,8 +42,37 @@ nav{position:sticky;top:0;background:#0a0816cc;backdrop-filter:blur(12px);z-inde
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.tab{border:1px solid #fff2;background:#ffffff0d;color:var(--m);padding:8px 16px;border-radius:99px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}.tab.on{background:var(--g);color:#fff;border-color:transparent}
 .lrow{display:flex;align-items:center;gap:12px}.icons{display:flex;gap:6px}.icons .ti{width:36px;height:36px}.urow{display:flex;gap:10px;align-items:center}.urow input{margin:6px 0}.uic{width:42px;height:42px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
+
+nav{gap:10px}nav b{margin-right:auto;cursor:pointer}#hb{background:none;border:1px solid #fff2;color:var(--t);font-size:1.3rem;border-radius:10px;padding:4px 12px;cursor:pointer}
+#ov{position:fixed;inset:0;background:#000a;opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+#sb{position:fixed;top:0;left:0;bottom:0;width:290px;max-width:84vw;background:#100c22;border-right:1px solid #fff2;transform:translateX(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:50;overflow-y:auto;padding:16px 12px}
+.sbo #ov{opacity:1;pointer-events:auto}.sbo #sb{transform:none}.sbo{overflow:hidden}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:0 6px 10px}.sh b{background:var(--g);-webkit-background-clip:text;color:transparent;font-size:1.2rem;margin:0}
+.sx{background:none;border:1px solid #fff2;color:var(--t);border-radius:8px;width:34px;height:34px;cursor:pointer}
+.sl{color:var(--m);font-size:.72rem;letter-spacing:.08em;margin:16px 10px 6px}
+.si{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--t);text-decoration:none;position:relative;transition:background .2s}.si:hover{background:#ffffff12}
+.si.on{background:#7c3aed26}.si.on:before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--g)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.ex{padding:0;overflow:hidden;margin:0}.th{height:120px;background:var(--g) center/cover;display:flex;align-items:center;justify-content:center;font-size:2.2rem}.exb{padding:14px}.exb h3{margin:6px 0 2px}.chip{font-size:.75rem;background:#7c3aed33;color:#c4b5fd;padding:2px 10px;border-radius:99px}
+.crow{display:flex;gap:14px;overflow-x:auto;padding:10px 0}.cre{text-align:center;color:var(--t);text-decoration:none;min-width:70px}
+.sm{padding:6px 12px;font-size:.85rem}.tag{padding:2px 9px;border-radius:99px;font-size:.78rem;background:#16a34a33;color:#4ade80}
+.spin{width:34px;height:34px;border:3px solid #fff2;border-top-color:#7c3aed;border-radius:50%;margin:60px auto;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:70;padding:16px}.box{max-width:440px;width:100%}
+[data-theme=light]{--t:#1a1530;--m:#6b6591}[data-theme=light] body{background:#f5f4fc;color:#1a1530}
+[data-theme=light] .card{background:#fff;border-color:#e4e1f4;box-shadow:0 6px 24px #4c3b9a14}
+[data-theme=light] input,[data-theme=light] textarea,[data-theme=light] select{background:#fff;color:#1a1530;border-color:#d8d4ee}
+[data-theme=light] nav,[data-theme=light] footer{background:#fffffff0;border-color:#e4e1f4}[data-theme=light] #sb{background:#fff}
+[data-theme=light] h1{background:linear-gradient(90deg,#3b1d8f,#6d4be0);-webkit-background-clip:text}
+[data-theme=light] .ghost,[data-theme=light] .tab,[data-theme=light] #hb,[data-theme=light] .sx{color:#1a1530;border-color:#d8d4ee}[data-theme=light] .tab.on{color:#fff}
+[data-theme=light] .logo{border-color:#f5f4fc}[data-theme=light] .trow{background:#f5f4fc;border-color:#e4e1f4}[data-theme=light] #sb{border-color:#e4e1f4}[data-theme=light] .fi{color:#4a4270}
+/* polish */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+.ex{transition:transform .2s,border-color .2s}.ex:hover{transform:translateY(-3px);border-color:#7c3aed88}
+.grid .card{transition:transform .2s}.grid .card:hover{transform:translateY(-2px)}
+main{animation:fi .25s ease}@keyframes fi{from{opacity:0}to{opacity:1}}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#1e1838;color:#fff;border:1px solid #fff3;padding:10px 18px;border-radius:12px;z-index:90;font-size:.9rem;box-shadow:0 10px 30px #0008;max-width:90vw}
+@media(prefers-reduced-motion:reduce){#sb,#ov,main,.unl.ready,.ex,.grid .card{transition:none;animation:none}}
 </style></head><body>
-<nav><b onclick="location.hash='#/'">MODZ PRO</b><div id="nav"></div></nav><main id="app"></main><footer>Made by Modz Pro</footer>
+<nav><button id="hb" aria-label="Open menu">☰</button><b onclick="location.hash='#/'">MODZ PRO</b><div id="nav"></div></nav><div id="ov"></div><aside id="sb"></aside><main id="app"></main><footer>Made by Modz Pro</footer>
 <script>
 (function(){var el=document.getElementById('app');el.innerHTML='<p style="padding:24px;color:#9b96c0">Loading…</p>';
 setTimeout(function(){if(!window.__ok)el.innerHTML='<div style="max-width:520px;margin:10vh auto;padding:20px;border:1px solid #fff3;border-radius:14px;color:#ece9ff"><h2>Could not start</h2><p style="color:#9b96c0;margin-top:10px">The Firebase scripts did not load. This usually means the file is open inside a preview or app that blocks outside scripts. Open it in Chrome from your Vercel link or from http://localhost, then reload.</p><p style="color:#9b96c0;margin-top:10px">Address type: '+location.protocol+'</p></div>'},4000);
@@ -56,7 +85,7 @@ import*as A from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import*as S from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 // 1) Paste your Firebase web config here (public by design)
 const app=initializeApp({apiKey:"AIzaSyBp1E5eZHdrul_QS4kLShy1z7K76cB9-L4",authDomain:"web-modz.firebaseapp.com",projectId:"web-modz",storageBucket:"web-modz.firebasestorage.app",messagingSenderId:"336144478448",appId:"1:336144478448:web:394d2f27d4e7eeeba99235"});
-const auth=A.getAuth(app),db=S.getFirestore(app),{doc,getDoc,setDoc,updateDoc,deleteDoc,collection,query,where,getDocs,serverTimestamp:ts,increment}=S;
+const auth=A.getAuth(app),db=S.getFirestore(app),{doc,getDoc,setDoc,updateDoc,deleteDoc,addDoc,limit,collection,query,where,getDocs,serverTimestamp:ts,increment}=S;
 const $=s=>document.querySelector(s),root=$('#app');
 const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a))x==='class'?e.className=v:x.startsWith('on')?e[x]=v:e.setAttribute(x,v);k.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c??'')));return e};
 const safe=u=>{try{const p=new URL(u);return/^https?:$/.test(p.protocol)?p.href:'#'}catch{return'#'}};
@@ -72,7 +101,19 @@ async function settings(){try{const s=(await getDoc(doc(db,'platformSettings','m
  if(okI(s.logo)){const b=$('nav b');if(b&&!b.querySelector('img'))b.replaceChildren(h('img',{src:s.logo,style:'height:34px;vertical-align:middle'}))}
  if(okI(s.favicon)){const l=document.querySelector('link[rel=icon]')||document.head.appendChild(h('link',{rel:'icon'}));l.href=s.favicon}
  return s}catch{return{}}}
-function navbar(){$('#nav').replaceChildren(...(real()?[h('a',{class:'btn ghost',href:'#/dash'},'Dashboard'),h('button',{class:'btn ghost',onclick:()=>A.signOut(auth).then(()=>location.hash='#/')},'Log out')]:[]))}
+let isCr=false;const CATS=['General','Software','Games','Education','Entertainment','Other'];
+const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{}};
+try{setTheme(localStorage.getItem('theme')||'dark')}catch{setTheme('dark')}
+const flip=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light'),closeSb=()=>document.body.classList.remove('sbo');
+$('#hb').onclick=()=>document.body.classList.add('sbo');$('#ov').onclick=closeSb;addEventListener('keydown',e=>{if(e.key==='Escape')closeSb()});
+const NAV=()=>[['MAIN MENU',[['🏠','Home','#/'],['🧭','Explore','#/explore'],['🔥','Trending','#/explore/trending'],['🆕','Latest content','#/explore/latest'],['❓','Help & support','#/help']]],
+ ...(real()?[...(isCr?[['CREATOR',[['📊','Creator dashboard','#/dash/overview'],['👤','My profile','#/dash/profile'],['🔗','My links','#/dash/links'],['➕','Create new link','#/dash/create']]]]:[]),['ACCOUNT',[['⚙️','My account','#/dash/account'],['🔖','Saved','#/saved'],['🔔','Notifications','#/notifications'],['🕘','Recently viewed','#/recent']]]]:[['ACCOUNT',[['🕘','Recently viewed','#/recent']]]])];
+function navbar(){closeSb();let cur=location.hash||'#/';if(cur==='#/dash')cur='#/dash/overview';
+ $('#nav').replaceChildren(h('button',{class:'btn ghost sm',title:'Switch theme',onclick:flip},'◐'),...(real()?[]:[h('a',{class:'btn sm',href:'#/'},'Log in')]));
+ $('#sb').replaceChildren(h('div',{class:'sh'},h('b',{},'MODZ PRO'),h('button',{class:'sx','aria-label':'Close menu',onclick:closeSb},'✕')),
+  ...NAV().flatMap(([t,its])=>[h('div',{class:'sl'},t),...its.map(([i,l,hr])=>h('a',{class:'si'+(cur===hr?' on':''),href:hr},h('span',{},i),l))]),
+  h('div',{class:'sl'},'PREFERENCES'),h('a',{class:'si',href:'#',onclick:e=>{e.preventDefault();flip()}},h('span',{},'◐'),'Dark / light mode'),
+  ...(real()?[h('a',{class:'si',href:'#',onclick:e=>{e.preventDefault();A.signOut(auth).then(()=>{location.hash='#/'})}},h('span',{},'🚪'),'Log out')]:[]))}
 const login=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).then(()=>location.hash='#/dash').catch(e=>alert(e.message));
 
 
@@ -83,7 +124,8 @@ const ICO={youtube:'<svg viewBox="0 0 24 24" width="26" height="26"><path fill="
  telegram:'<svg viewBox="0 0 24 24" width="24" height="24"><path fill="#fff" d="M21.9 3.4 2.6 10.8c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3.2-15.1c.3-1.3-.5-1.9-1.4-1.5zM8.2 13.1l9.7-6.1c.5-.3.9-.1.5.2l-8.3 7.5-.3 3.3z"/></svg>',
  website:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>'};
 const ic=t=>{const e=h('div',{class:'ti',style:`background:${BG[t]||BG.website}`});e.innerHTML=ICO[t]||ICO.website;return e};
-const copy=async t=>{try{await navigator.clipboard.writeText(t)}catch{const i=h('input',{value:t});document.body.append(i);i.select();document.execCommand('copy');i.remove()}alert('Link copied!')};
+const toast=m=>{const t=h('div',{class:'toast',role:'status'},m);document.body.append(t);setTimeout(()=>t.remove(),2200)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t)}catch{const i=h('input',{value:t});document.body.append(i);i.select();document.execCommand('copy');i.remove()}toast('Link copied')};
 const linkOf=id=>`${location.origin}${location.pathname}#/l/${id}`;
 
 function authBox(){let reg=true;const box=h('div',{class:'card auth'}),pw=()=>document.getElementById('pw').value;
@@ -103,15 +145,18 @@ function home(){const ad=h('div');root.replaceChildren(h('div',{class:'hero'},h(
 let tab='overview',edit=null;
 function setup(u){root.replaceChildren(h('div',{class:'card auth',style:'margin:30px auto'},h('h2',{},'Choose your username'),h('p',{class:'m',style:'margin:6px 0 12px'},'This becomes your page address.'),h('label',{},'Username (a-z, 0-9, _)'),h('input',{id:'un'}),h('label',{},'Your name'),h('input',{id:'br',value:u.displayName||''}),
  h('button',{class:'btn wide',onclick:async()=>{const n=val('un').toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(n))return alert('Use 3-20 letters, numbers or _');const st=await settings();if(st.registrationOpen===false)return alert('Registration is closed');
-  try{await setDoc(doc(db,'usernames',n),{uid:u.uid});await setDoc(doc(db,'creators',u.uid),{username:n,brand:val('br').slice(0,60)||n,bio:'',views:0,status:'active',createdAt:ts()});await setDoc(doc(db,'users',u.uid),{email:u.email,name:u.displayName||'',photo:u.photoURL||'',createdAt:ts()},{merge:true});dash()}catch{alert('Username already taken')}}},'Continue')))}
+  try{await setDoc(doc(db,'usernames',n),{uid:u.uid});await setDoc(doc(db,'creators',u.uid),{username:n,brand:val('br').slice(0,60)||n,bio:'',views:0,status:'active',createdAt:ts()});await setDoc(doc(db,'users',u.uid),{email:u.email,name:u.displayName||'',photo:u.photoURL||'',createdAt:ts()},{merge:true});isCr=true;navbar();dash()}catch{alert('Username already taken')}}},'Continue')))}
 async function dash(){if(!real())return location.hash='#/';const u=auth.currentUser,cs=await getDoc(doc(db,'creators',u.uid));if(!cs.exists())return setup(u);
  const d=cs.data(),items=(await getDocs(query(collection(db,'lockedContent'),where('uid','==',u.uid)))).docs.map(x=>({id:x.id,...x.data()})),sum=k=>items.reduce((a,i)=>a+(i[k]||0),0);
  const T=[['overview','Overview'],['profile','Profile'],['create','Create link'],['links','My links'],['account','Account']];
- const bar=h('div',{class:'tabs'},...T.map(([k,l])=>h('button',{class:'tab'+(tab===k?' on':''),onclick:()=>{tab=k;if(k!=='create')edit=null;dash()}},l)));
+ const bar=h('div',{class:'tabs'},...T.map(([k,l])=>h('button',{class:'tab'+(tab===k?' on':''),onclick:()=>{if(k!=='create')edit=null;location.hash='#/dash/'+k}},l)));
  const st=(l,n)=>h('div',{class:'card'},h('b',{},n),h('span',{class:'m'},l)),go=(k)=>{tab=k;dash()},pageLink=`${location.origin}${location.pathname}#/c/${d.username}`;
  const V={};
- V.overview=()=>h('div',{},h('div',{class:'grid'},st('Page views',d.views||0),st('Links',items.length),st('Unlock attempts',sum('attempts')),st('Successful unlocks',sum('unlocks'))),
-  h('div',{class:'card'},h('h3',{},'Your profile page'),h('p',{class:'m'},pageLink),h('button',{class:'btn',onclick:()=>copy(pageLink)},'Copy page link'),h('button',{class:'btn ghost',onclick:()=>go('create')},'Create a link')));
+ V.overview=()=>{const sa=sum('attempts'),rate=sa?Math.round(sum('unlocks')/sa*100):0,av=h('div',{class:'pv',style:'width:64px;height:64px;border-radius:50%;margin:0'});if(d.logo)av.style.backgroundImage=css(d.logo);
+  return h('div',{},h('div',{class:'card lrow'},av,h('div',{style:'flex:1'},h('h2',{style:'margin:0'},'Welcome, '+(d.brand||d.username)),h('div',{class:'m'},(u.email||'')+' · @'+d.username))),
+   h('div',{class:'grid'},st('Page views',d.views||0),st('Links created',items.length),st('Unlock attempts',sa),st('Total clicks',sum('clicks')),st('Successful unlocks',sum('unlocks')),st('Unlock rate',rate+'%')),
+   h('div',{class:'card'},h('h3',{style:'margin-bottom:8px'},'Quick actions'),h('button',{class:'btn',onclick:()=>location.hash='#/dash/create'},'Create link'),h('button',{class:'btn ghost',onclick:()=>copy(pageLink)},'Copy page link'),h('button',{class:'btn ghost',onclick:()=>location.hash='#/dash/profile'},'Edit profile')),
+   h('div',{class:'card'},h('h3',{style:'margin-bottom:8px'},'Recent links'),...(items.length?[...items].sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)).slice(0,5).map(i=>h('div',{class:'task'},h('span',{},i.title),h('span',{class:'m'},`${i.unlocks||0} unlocks`),h('a',{class:'btn ghost sm',href:'#/l/'+i.id},'Open'))):[h('p',{class:'m'},'No links yet. Create your first one.')])))};
  V.profile=()=>{let lv=d.logo||'',cv=d.cover||'';const lp=h('div',{class:'pv',style:'width:96px;height:96px;border-radius:50%'}),cp=h('div',{class:'pv',style:'height:130px'});if(lv)lp.style.backgroundImage=css(lv);if(cv)cp.style.backgroundImage=css(cv);
   return h('div',{class:'card'},h('h3',{},'Profile'),h('p',{class:'m',style:'margin-bottom:10px'},'Your photo and name appear on every link you create.'),h('label',{},'Profile photo'),lp,h('button',{class:'btn ghost',onclick:async()=>{lv=await pick(256);lp.style.backgroundImage=css(lv)}},'Upload photo'),
    h('br'),h('label',{},'Banner'),cp,h('button',{class:'btn ghost',onclick:async()=>{cv=await pick(1000);cp.style.backgroundImage=css(cv)}},'Upload banner'),h('br'),
@@ -120,16 +165,16 @@ async function dash(){if(!real())return location.hash='#/';const u=auth.currentU
  V.create=()=>{const e=edit,box=h('div',{class:'card'}),pv=h('div',{class:'lrow'},h('div',{class:'pv',style:'width:54px;height:54px;border-radius:50%;margin:0;'+(d.logo?`background-image:${css(d.logo)}`:'')}),h('div',{},h('b',{},d.brand||d.username),h('div',{class:'m'},'Profile photo and name are used automatically')));
   const inputs=[0,1,2].map(i=>{const wrap=h('div',{class:'urow'}),ico=h('div',{class:'uic'}),inp=h('input',{id:'k'+(i+1),placeholder:i?'Another link (optional)':'Link 1 (required): YouTube, Telegram or website',value:e?.tasks?.[i]?.url||''});
    const sync=()=>{const v=inp.value.trim();ico.replaceChildren(v?ic(kind(v)):h('span',{class:'m'},'+'))};inp.oninput=sync;sync();wrap.append(ico,inp);return wrap});
-  box.append(h('h3',{},e?'Edit link':'Create link'),pv,h('label',{},'Link name (optional, defaults to your profile name)'),h('input',{id:'ct',value:e?.title&&e.title!==d.brand?e.title:'',placeholder:d.brand||''}),h('label',{},'Description (optional)'),h('input',{id:'cd',value:e?.desc||''}),
+  box.append(h('h3',{},e?'Edit link':'Create link'),pv,h('label',{},'Link name (optional, defaults to your profile name)'),h('input',{id:'ct',value:e?.title&&e.title!==d.brand?e.title:'',placeholder:d.brand||''}),h('label',{},'Description (optional)'),h('input',{id:'cd',value:e?.desc||''}),h('label',{},'Category'),h('select',{id:'cat'},...CATS.map(c=>h('option',{value:c,...(e?.cat===c?{selected:''}:{})},c))),
    h('label',{},'Steps for visitors (1 required, up to 3). The icon is picked from the link.'),...inputs,h('label',{},'Unlocked content link (what visitors get)'),h('input',{id:'sec',placeholder:'https://…'}),
    h('button',{class:'btn',onclick:async()=>{const urls=[1,2,3].map(i=>val('k'+i)).filter(Boolean),sec=safe(val('sec'));if(!urls.length||urls.some(x=>safe(x)==='#'))return alert('Add at least one valid step link (https://…)');if(sec==='#')return alert('Enter the link to unlock (https://…)');
-    const tasks=urls.map((x,i)=>({id:'t'+i,type:kind(x),title:LBL[kind(x)],url:safe(x)})),data={title:val('ct').slice(0,100)||d.brand||d.username,desc:val('cd').slice(0,300),tasks};
+    const tasks=urls.map((x,i)=>({id:'t'+i,type:kind(x),title:LBL[kind(x)],url:safe(x)})),data={title:val('ct').slice(0,100)||d.brand||d.username,desc:val('cd').slice(0,300),cat:val('cat')||'General',tasks};
     if(e){await updateDoc(doc(db,'lockedContent',e.id),data);await setDoc(doc(db,'lockedContent',e.id,'private','secret'),{url:sec});edit=null}
-    else{const r=doc(collection(db,'lockedContent'));await setDoc(r,{...data,uid:u.uid,status:'active',attempts:0,unlocks:0,createdAt:ts()});await setDoc(doc(db,'lockedContent',r.id,'private','secret'),{url:sec});copy(linkOf(r.id))}
+    else{const r=doc(collection(db,'lockedContent'));await setDoc(r,{...data,uid:u.uid,status:'active',attempts:0,unlocks:0,clicks:0,createdAt:ts()});await setDoc(doc(db,'lockedContent',r.id,'private','secret'),{url:sec});copy(linkOf(r.id))}
     tab='links';dash()}},e?'Save changes':'Create link'),e?h('button',{class:'btn ghost',onclick:()=>{edit=null;go('links')}},'Cancel'):'');
   if(e)getDoc(doc(db,'lockedContent',e.id,'private','secret')).then(x=>{const i=document.getElementById('sec');if(i&&x.exists())i.value=x.data().url}).catch(()=>{});return box};
- V.links=()=>items.length?h('div',{},...items.map(i=>h('div',{class:'card'},h('div',{class:'lrow'},h('div',{class:'icons'},...(i.tasks||[]).map(t=>ic(t.type))),h('div',{style:'flex:1;min-width:0'},h('b',{},i.title),h('div',{class:'m'},`${i.unlocks||0} unlocks · ${i.attempts||0} attempts`))),
-  h('p',{class:'m',style:'word-break:break-all;margin:8px 0'},linkOf(i.id)),h('button',{class:'btn',onclick:()=>copy(linkOf(i.id))},'Copy link'),h('a',{class:'btn ghost',href:linkOf(i.id),target:'_blank'},'Open'),h('button',{class:'btn ghost',onclick:()=>{edit=i;tab='create';dash()}},'Edit'),
+ V.links=()=>items.length?h('div',{},...items.map(i=>h('div',{class:'card'},h('div',{class:'lrow'},h('div',{class:'icons'},...(i.tasks||[]).map(t=>ic(t.type))),h('div',{style:'flex:1;min-width:0'},h('b',{},i.title),h('div',{class:'m'},`${i.unlocks||0} unlocks · ${i.attempts||0} attempts · ${i.clicks||0} clicks`))),
+  h('p',{class:'m',style:'word-break:break-all;margin:8px 0'},linkOf(i.id)),h('button',{class:'btn',onclick:()=>copy(linkOf(i.id))},'Copy link'),h('button',{class:'btn ghost',onclick:()=>share(i.id,i.title)},'Share'),h('span',{class:'tag'},i.status||'active'),h('a',{class:'btn ghost',href:linkOf(i.id),target:'_blank'},'Open'),h('button',{class:'btn ghost',onclick:()=>{edit=i;location.hash='#/dash/create'}},'Edit'),
   h('button',{class:'btn ghost',onclick:async()=>{if(confirm('Delete this link?')){await deleteDoc(doc(db,'lockedContent',i.id,'private','secret'));await deleteDoc(doc(db,'lockedContent',i.id));dash()}}},'Delete')))):
   h('div',{class:'card',style:'text-align:center'},h('h3',{},'No links yet'),h('p',{class:'m',style:'margin:6px 0 12px'},'Create your first link and share it.'),h('button',{class:'btn',onclick:()=>go('create')},'Create link'));
  V.account=()=>h('div',{class:'card'},h('h3',{},'Account'),h('p',{class:'m'},'Email'),h('p',{},u.email||'-'),h('p',{class:'m',style:'margin-top:10px'},'Username'),h('p',{},'@'+d.username),h('p',{class:'m',style:'margin-top:10px'},'Member since'),h('p',{},d.createdAt?.toDate?d.createdAt.toDate().toLocaleDateString():'-'),h('button',{class:'btn ghost',onclick:()=>A.signOut(auth).then(()=>location.hash='#/')},'Log out'));
@@ -137,9 +182,9 @@ async function dash(){if(!real())return location.hash='#/';const u=auth.currentU
 
 async function linkPage(id){root.classList.add('cr');if(!auth.currentUser)await A.signInAnonymously(auth);
  const sn=await getDoc(doc(db,'lockedContent',id));if(!sn.exists()||sn.data().status!=='active')return root.replaceChildren(h('h1',{},'Link not found'));
- const x=sn.data(),c=(await getDoc(doc(db,'creators',x.uid))).data()||{};if(c.status==='suspended')return root.replaceChildren(h('h1',{},'Page unavailable'));
+ const x=sn.data();store('rv',[{id,t:x.title},...(store('rv')||[]).filter(v=>v.id!==id)].slice(0,20));const c=(await getDoc(doc(db,'creators',x.uid))).data()||{};if(c.status==='suspended')return root.replaceChildren(h('h1',{},'Page unavailable'));
  const cover=h('div',{class:'cover'}),logo=h('div',{class:'logo'});if(c.cover)cover.style.backgroundImage=css(c.cover);if(c.logo)logo.style.backgroundImage=css(c.logo);const ad=h('div');
- root.replaceChildren(cover,logo,h('h1',{style:'font-size:2rem'},c.brand||''),h('p',{class:'m'},c.bio||''),card(id,x),ad);ads('landing',ad)}
+ root.replaceChildren(cover,logo,h('h1',{style:'font-size:2rem'},c.brand||''),h('p',{class:'m'},c.bio||''),card(id,x),h('p',{style:'text-align:center'},h('button',{class:'btn ghost sm',onclick:()=>share(id,x.title)},'Share'),h('button',{class:'btn ghost sm',onclick:()=>reportBox(id)},'Report')),ad);ads('landing',ad)}
 
 // ---------- Creator landing page + unlock ----------
 async function creator(name){root.classList.add('cr');if(!auth.currentUser)await A.signInAnonymously(auth);
@@ -150,6 +195,7 @@ async function creator(name){root.classList.add('cr');if(!auth.currentUser)await
  const cover=h('div',{class:'cover'}),logo=h('div',{class:'logo'});if(c.cover)cover.style.backgroundImage=css(c.cover);if(c.logo)logo.style.backgroundImage=css(c.logo);
  const ad=h('div');root.replaceChildren(cover,logo,h('h1',{style:'font-size:2rem'},c.brand),h('p',{class:'m'},c.bio||''),c.promo?h('div',{class:'card'},c.promo):'',
   h('p',{},...(c.links||[]).map(l=>h('a',{class:'btn ghost',href:safe(l),target:'_blank',rel:'noopener'},new URL(l).hostname))),ad);ads('landing',ad);
+ await loadFol();const fb=h('button',{class:'btn ghost sm'},fol.has(uid)?'✓ Following':'+ Follow');fb.onclick=()=>toggleFol(uid,fb);root.querySelector('h1').after(fb);
  const items=await getDocs(query(collection(db,'lockedContent'),where('uid','==',uid),where('status','==','active')));
  if(items.empty)root.append(h('p',{class:'m'},'Nothing here yet.'));items.forEach(x=>root.append(card(x.id,x.data())))}
 const TI={youtube:['▶','#ef4444','Watch on YouTube'],telegram:['✈','#229ed9','Join on Telegram'],website:['🌐','#7c3aed','Visit website'],sponsor:['★','#f59e0b','Visit sponsor'],read:['📖','#10b981','Read page']};
@@ -160,29 +206,68 @@ function card(id,c){const me=auth.currentUser.uid,done=new Set(),n=c.tasks.lengt
   try{const s=await getDoc(doc(db,'lockedContent',id,'private','secret'));ub.remove();res.replaceChildren(h('div',{class:'okb'},h('div',{class:'chk'},'✓'),h('h3',{},'Unlocked!'),h('p',{class:'m',style:'margin-bottom:12px'},'Your content is ready.'),h('a',{class:'btn',href:safe(s.data().url),target:'_blank',rel:'noopener'},'Open content')));updateDoc(doc(db,'lockedContent',id),{unlocks:increment(1)}).catch(()=>{})}
   catch{res.textContent='Finish all tasks first.';ub.disabled=false}};
  const rows=c.tasks.map(t=>{const ref=doc(db,'taskCompletions',`${me}_${id}_${t.id}`),ti=TI[t.type]||TI.website,b=h('button',{class:'tb'},'Start'),row=h('div',{class:'trow'});
-  const finish=()=>{done.add(t.id);b.textContent='Done ✓';b.disabled=true;b.className='tb dn';upd()};
+  const finish=()=>{done.add(t.id);b.textContent='Visited ✓';b.disabled=true;b.className='tb dn';upd()};
   getDoc(ref).then(s=>{if(s.exists()&&s.data().done)finish()}).catch(()=>{});
-  b.onclick=async()=>{b.disabled=true;try{try{await setDoc(ref,{uid:me,cid:id,tid:t.id,startedAt:ts(),done:false})}catch{}
-   window.open(safe(t.url),'_blank','noopener');let s=10;b.textContent=`Wait ${s}s`;const iv=setInterval(()=>{s--;b.textContent=`Wait ${s}s`;if(s<=0){clearInterval(iv);b.disabled=false;b.textContent='Continue';
+  b.onclick=async()=>{b.disabled=true;updateDoc(doc(db,'lockedContent',id),{clicks:increment(1)}).catch(()=>{});try{try{await setDoc(ref,{uid:me,cid:id,tid:t.id,startedAt:ts(),done:false})}catch{}
+   window.open(safe(t.url),'_blank','noopener');let s=10;b.textContent=`Wait ${s}s`;const iv=setInterval(()=>{s--;b.textContent=`Wait ${s}s`;b.style.background=`linear-gradient(90deg,#7c3aed ${(10-s)*10}%,#ffffff22 ${(10-s)*10}%)`;if(s<=0){clearInterval(iv);b.disabled=false;b.style.background='';b.textContent='Continue';
     b.onclick=async()=>{b.disabled=true;try{const cur=(await getDoc(ref)).data();await updateDoc(ref,{uid:me,cid:id,tid:t.id,startedAt:cur.startedAt,done:true,doneAt:ts()});finish()}catch{b.textContent='Try again';b.disabled=false}}}},1000)}catch{b.textContent='Try again';b.disabled=false}};
   row.append(ic(t.type),h('div',{class:'tx'},h('b',{},t.title),h('small',{class:'m'},ti[2])),b);return row});
- return h('div',{class:'card ul'},h('div',{class:'prev'},h('div',{class:'lk'},'🔒')),h('h2',{},c.title),h('p',{class:'m'},c.desc||''),h('div',{class:'ph'},h('span',{class:'m'},'Progress'),plab),h('div',{class:'pbar'},fill),...rows,ub,res)}
+ return h('div',{class:'card ul'},h('div',{class:'prev'},h('div',{class:'lk'},'🔒')),h('h2',{},c.title),h('p',{class:'m'},c.desc||''),h('div',{class:'ph'},h('span',{class:'m'},'Progress'),plab),h('div',{class:'pbar'},fill),...rows,h('p',{class:'m',style:'font-size:.78rem'},'Steps are timed visits. MODZ PRO does not verify that you subscribed, joined or followed.'),ub,res)}
+
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const share=async(id,t)=>{const u=linkOf(id);try{if(navigator.share)return await navigator.share({title:t,url:u})}catch{return}copy(u)};
+let mark=new Set();
+async function loadMarks(){mark=new Set();if(real())try{(await getDocs(collection(db,'users',auth.currentUser.uid,'bookmarks'))).forEach(d=>mark.add(d.id))}catch{}}
+const toggleMark=async(id,b)=>{if(!real())return alert('Log in to save content');const r=doc(db,'users',auth.currentUser.uid,'bookmarks',id);try{if(mark.has(id)){await deleteDoc(r);mark.delete(id)}else{await setDoc(r,{at:ts()});mark.add(id)}b.textContent=mark.has(id)?'🔖 Saved':'🔖 Save'}catch{alert('Could not save. Check the Firestore rules.')}};
+function reportBox(id){const o=h('div',{class:'modal'}),close=()=>o.remove();o.append(h('div',{class:'box card'},h('h3',{},'Report this link'),h('label',{},'Reason'),h('select',{id:'rr'},...['Broken link','Misleading description','Inappropriate content','Other'].map(x=>h('option',{},x))),h('label',{},'Details (optional)'),h('textarea',{id:'rn',maxlength:'500'}),
+ h('button',{class:'btn',onclick:async()=>{try{await addDoc(collection(db,'reports'),{cid:id,uid:auth.currentUser.uid,reason:val('rr'),note:val('rn').slice(0,500),at:ts()});close();toast('Report sent. Thank you.')}catch{alert('Could not send the report.')}}},'Send report'),h('button',{class:'btn ghost',onclick:close},'Cancel')));document.body.append(o)}
+const ccard=(x,cm)=>{const c=cm[x.uid]||{},th=h('div',{class:'th'},'🔒'),b=h('button',{class:'btn ghost sm'},mark.has(x.id)?'🔖 Saved':'🔖 Save');b.onclick=()=>toggleMark(x.id,b);if(c.cover)th.style.backgroundImage=css(c.cover);
+ return h('div',{class:'card ex'},th,h('div',{class:'exb'},h('span',{class:'chip'},x.cat||'General'),h('h3',{},x.title),h('div',{class:'m'},c.brand||'Creator'),h('p',{class:'m'},(x.desc||'').slice(0,90)),h('div',{class:'m',style:'margin-bottom:8px'},`${x.unlocks||0} unlocks`),h('div',{},h('a',{class:'btn sm',href:'#/l/'+x.id},'Unlock'),b,h('button',{class:'btn ghost sm',onclick:()=>share(x.id,x.title)},'Share'))))};
+const creatorsMap=async()=>{const m={};(await getDocs(query(collection(db,'creators'),limit(300)))).forEach(d=>m[d.id]=d.data());return m};
+async function explore(mode){await loadMarks();const cm=await creatorsMap(),all=(await getDocs(query(collection(db,'lockedContent'),where('status','==','active'),limit(200)))).docs.map(d=>({id:d.id,...d.data()}));let m=mode==='trending'||mode==='latest'?mode:'all',cat='All',q='';
+ const grid=h('div',{class:'cards'}),chips=h('div',{class:'tabs'}),sr=h('input',{placeholder:'Search content or creators…',style:'margin:0 0 8px'}),hist=h('div',{class:'m',style:'margin-bottom:8px'});
+ const draw=()=>{const r=all.filter(x=>(cat==='All'||(x.cat||'General')===cat)&&(x.title+' '+(cm[x.uid]?.brand||'')+' '+(x.desc||'')).toLowerCase().includes(q));
+  r.sort(m==='trending'?(a,b)=>(b.unlocks||0)-(a.unlocks||0):(a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+  grid.replaceChildren(...(r.length?r.map(x=>ccard(x,cm)):[h('div',{class:'card',style:'grid-column:1/-1;text-align:center'},h('h3',{},'Nothing found'),h('p',{class:'m'},'Try another search or category.'))]));
+  chips.replaceChildren(...[['all','All'],['trending','Trending'],['latest','Latest']].map(([k,l])=>h('button',{class:'tab'+(m===k?' on':''),onclick:()=>{m=k;draw()}},l)),...['All',...CATS].map(c=>h('button',{class:'tab'+(cat===c?' on':''),onclick:()=>{cat=c;draw()}},c)))};
+ const drawH=()=>{const hs=store('sh')||[];hist.replaceChildren(...(hs.length?['Recent: ',...hs.map(v=>h('a',{href:'#',style:'color:#a78bfa;margin-right:10px',onclick:e=>{e.preventDefault();sr.value=v;q=v.toLowerCase();draw()}},v)),h('a',{href:'#',style:'color:#f87171',onclick:e=>{e.preventDefault();store('sh',[]);drawH()}},'Clear')]:[]))};
+ sr.oninput=()=>{q=sr.value.trim().toLowerCase();draw()};sr.onchange=()=>{const v=sr.value.trim();if(v){store('sh',[v,...(store('sh')||[]).filter(x=>x!==v)].slice(0,6));drawH()}};
+ const top=Object.values(cm).filter(c=>c.status!=='suspended').sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,8);draw();drawH();
+ root.replaceChildren(h('h2',{style:'margin-bottom:10px'},'Explore'),sr,hist,chips,top.length?h('div',{class:'card'},h('b',{},'Popular creators'),h('div',{class:'crow'},...top.map(c=>{const av=h('div',{class:'pv',style:'width:52px;height:52px;border-radius:50%;margin:0 auto 4px'});if(c.logo)av.style.backgroundImage=css(c.logo);return h('a',{class:'cre',href:'#/c/'+c.username},av,h('small',{},c.brand||c.username))}))):'',grid)}
+async function saved(){if(!real())return location.hash='#/';await loadMarks();const cm=await creatorsMap(),items=(await Promise.all([...mark].map(async id=>{const s=await getDoc(doc(db,'lockedContent',id));return s.exists()&&s.data().status==='active'?{id,...s.data()}:null}))).filter(Boolean);
+ root.replaceChildren(h('h2',{style:'margin-bottom:10px'},'Saved'),items.length?h('div',{class:'cards'},...items.map(x=>ccard(x,cm))):h('div',{class:'card',style:'text-align:center'},h('h3',{},'Nothing saved yet'),h('p',{class:'m',style:'margin:6px 0 12px'},'Save content from Explore to find it here.'),h('a',{class:'btn',href:'#/explore'},'Explore')))}
+function recent(){const r=store('rv')||[];root.replaceChildren(h('h2',{style:'margin-bottom:10px'},'Recently viewed'),r.length?h('div',{},...r.map(x=>h('div',{class:'card lrow'},h('b',{style:'flex:1'},x.t),h('a',{class:'btn sm',href:'#/l/'+x.id},'Open'))),h('button',{class:'btn ghost',onclick:()=>{store('rv',[]);recent()}},'Clear history')):h('div',{class:'card',style:'text-align:center'},h('h3',{},'Nothing viewed yet'),h('p',{class:'m',style:'margin:6px 0 12px'},'Pages you open will show up here.'),h('a',{class:'btn',href:'#/explore'},'Explore')))}
+
+// ---------- Follow, notifications, help ----------
+let fol=new Set();
+async function loadFol(){fol=new Set();if(real())try{(await getDocs(collection(db,'users',auth.currentUser.uid,'following'))).forEach(d=>fol.add(d.id))}catch{}}
+const toggleFol=async(uid,b)=>{if(!real())return alert('Log in to follow creators');const r=doc(db,'users',auth.currentUser.uid,'following',uid);
+ try{if(fol.has(uid)){await deleteDoc(r);fol.delete(uid)}else{await setDoc(r,{at:ts()});fol.add(uid)}b.textContent=fol.has(uid)?'✓ Following':'+ Follow'}catch{alert('Could not update. Check the Firestore rules.')}};
+async function notifs(){if(!real())return location.hash='#/';await loadFol();const cm=await creatorsMap(),st=await settings(),ids=[...fol].slice(0,10);let list=[];
+ if(ids.length)try{(await getDocs(query(collection(db,'lockedContent'),where('uid','in',ids),where('status','==','active')))).forEach(d=>list.push({id:d.id,...d.data()}))}catch{}
+ list.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+ const rows=[...(st.announcement?[h('div',{class:'card'},h('span',{class:'chip'},'Announcement'),h('p',{style:'margin-top:8px'},st.announcement))]:[]),
+  ...list.slice(0,20).map(x=>h('div',{class:'card lrow'},h('div',{style:'flex:1'},h('b',{},(cm[x.uid]?.brand||'A creator')+' posted: '+x.title),h('div',{class:'m'},x.createdAt?.toDate?x.createdAt.toDate().toLocaleDateString():'')),h('a',{class:'btn sm',href:'#/l/'+x.id},'Open')))];
+ root.replaceChildren(h('h2',{style:'margin-bottom:10px'},'Notifications'),...(rows.length?rows:[h('div',{class:'card',style:'text-align:center'},h('h3',{},'No notifications yet'),h('p',{class:'m',style:'margin:6px 0 12px'},'Follow creators to see their new content here.'),h('a',{class:'btn',href:'#/explore'},'Explore'))]))}
+function help(){root.replaceChildren(h('h2',{style:'margin-bottom:10px'},'Help & support'),
+ ...[['How do unlocks work?','Open a step, wait 10 seconds, then press Continue. When all steps are done, Unlock now becomes available.'],['Does MODZ PRO verify my subscription?','No. Steps are timed visits only. We do not verify that you subscribed, joined or followed.'],['A link is broken or misleading','Open the content page and press Report.']].map(([q,a])=>h('div',{class:'card'},h('b',{},q),h('p',{class:'m',style:'margin-top:6px'},a))))}
 
 // ---------- Router ----------
-async function route(){root.classList.remove('cr');navbar();settings();const p=location.hash.replace(/^#\/?/,'');
- try{if(p.startsWith('l/'))await linkPage(decodeURIComponent(p.slice(2)));else if(p.startsWith('c/'))await creator(decodeURIComponent(p.slice(2)));else if(p==='dash')await dash();else home()}catch(e){root.replaceChildren(h('p',{class:'m'},'Something went wrong. Please refresh.'))}}
-addEventListener('hashchange',route);route();A.onAuthStateChanged(auth,()=>route());
+async function route(){root.classList.remove('cr');navbar();settings();window.scrollTo(0,0);root.replaceChildren(h('div',{class:'spin'}));const p=location.hash.replace(/^#\/?/,'');
+ try{if(p.startsWith('l/'))await linkPage(decodeURIComponent(p.slice(2)));else if(p.startsWith('c/'))await creator(decodeURIComponent(p.slice(2)));else if(p==='dash'||p.startsWith('dash/')){const k=p.split('/')[1];if(['overview','profile','create','links','account'].includes(k))tab=k;await dash()}else if(p==='explore'||p.startsWith('explore/'))await explore(p.split('/')[1]);else if(p==='saved')await saved();else if(p==='recent')recent();else if(p==='notifications')await notifs();else if(p==='help')help();else home()}catch(e){root.replaceChildren(h('p',{class:'m'},'Something went wrong. Please refresh.'))}}
+addEventListener('hashchange',route);route();A.onAuthStateChanged(auth,async()=>{isCr=false;if(real())try{isCr=(await getDoc(doc(db,'creators',auth.currentUser.uid))).exists()}catch{}route()});
 if(app.options.apiKey==='YOUR_API_KEY')document.body.prepend(h('div',{class:'bar'},'Setup needed: paste your Firebase config near the top of this file (search for YOUR_API_KEY). Login and saving will not work until then.'));
 </script>
 <!--
-FIRESTORE RULES (Firebase Console > Firestore > Rules). Enable Google + Anonymous sign-in. Vercel: upload this file as index.html.
+FIRESTORE RULES (Firebase Console > Firestore > Rules). Enable Google + Anonymous + Email/Password sign-in. Vercel: upload this file as index.html.
 The 10-second countdown and task checks are enforced by these rules (server-side), so locked links cannot be read early. Max 3 tasks per content.
 
 rules_version='2';
 service cloud.firestore{match /databases/{d}/documents{
  function me(){return request.auth!=null&&request.auth.token.firebase.sign_in_provider!='anonymous';}
- function root(){return /databases/$(d)/documents;}
  match /users/{u}{allow read,write:if me()&&request.auth.uid==u;}
+ match /users/{u}/bookmarks/{b}{allow read,write:if me()&&request.auth.uid==u;}
+ match /users/{u}/following/{c}{allow read,write:if me()&&request.auth.uid==u;}
  match /usernames/{n}{allow read:if true;allow create:if me()&&request.resource.data.uid==request.auth.uid&&n.matches('[a-z0-9_]{3,20}');}
  match /creators/{u}{allow read:if true;
   allow create:if me()&&request.auth.uid==u&&get(/databases/$(d)/documents/usernames/$(request.resource.data.username)).data.uid==u;
@@ -190,7 +275,7 @@ service cloud.firestore{match /databases/{d}/documents{
    ||request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views']);}
  match /lockedContent/{id}{allow read:if true;allow create:if me()&&request.resource.data.uid==request.auth.uid&&request.resource.data.tasks.size()<=3;
   allow delete:if me()&&resource.data.uid==request.auth.uid;
-  allow update:if (me()&&resource.data.uid==request.auth.uid)||request.resource.data.diff(resource.data).affectedKeys().hasOnly(['attempts','unlocks']);
+  allow update:if (me()&&resource.data.uid==request.auth.uid)||request.resource.data.diff(resource.data).affectedKeys().hasOnly(['attempts','unlocks','clicks']);
   match /private/{s}{
    function ok(i){return exists(/databases/$(d)/documents/taskCompletions/$(request.auth.uid+'_'+id+'_t'+i))&&get(/databases/$(d)/documents/taskCompletions/$(request.auth.uid+'_'+id+'_t'+i)).data.done==true;}
    function n(){return get(/databases/$(d)/documents/lockedContent/$(id)).data.tasks.size();}
@@ -200,6 +285,7 @@ service cloud.firestore{match /databases/{d}/documents{
  match /taskCompletions/{k}{allow read:if request.auth!=null&&resource.data.uid==request.auth.uid;
   allow create:if request.auth!=null&&request.resource.data.uid==request.auth.uid&&k==request.auth.uid+'_'+request.resource.data.cid+'_'+request.resource.data.tid&&request.resource.data.startedAt==request.time&&request.resource.data.done==false;
   allow update:if request.auth!=null&&resource.data.uid==request.auth.uid&&resource.data.done==false&&request.resource.data.done==true&&request.resource.data.startedAt==resource.data.startedAt&&request.time>=resource.data.startedAt+duration.value(10,'s');}
+ match /reports/{r}{allow create:if request.auth!=null&&request.resource.data.uid==request.auth.uid&&request.resource.data.note.size()<=500;}
  match /advertisements/{a}{allow read:if resource.data.active==true;}
  match /platformSettings/{s}{allow read:if true;}
 }}
