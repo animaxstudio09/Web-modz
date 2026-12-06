@@ -35,6 +35,13 @@ nav{position:sticky;top:0;background:#0a0816cc;backdrop-filter:blur(12px);z-inde
 .unl{display:block;width:calc(100% - 36px);margin-top:14px;margin-bottom:18px;padding:14px;border-radius:14px;border:0;font:inherit;font-weight:800;font-size:1.05rem;color:#fff;background:#ffffff1a;cursor:not-allowed}.unl.ready{background:var(--g);cursor:pointer;animation:pl 1.6s infinite}
 @keyframes pl{0%,100%{box-shadow:0 0 0 0 #7c3aed88}50%{box-shadow:0 0 0 12px #7c3aed00}}
 .okb{text-align:center;padding:10px 0 22px}.chk{width:64px;height:64px;border-radius:50%;background:#16a34a;margin:6px auto;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:10px 0}.feat{margin-top:18px}.fi{padding:7px 0;color:#cfc8ff}
+.auth{max-width:420px;width:100%;margin:0 auto}.wide{width:100%;margin:6px 0}.or{text-align:center;color:var(--m);margin:8px 0;font-size:.85rem}
+.seg{display:flex;background:#0006;border-radius:12px;padding:4px;margin-bottom:14px}.seg button{flex:1;border:0;background:none;color:var(--m);padding:9px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}.seg button.on{background:var(--g);color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.tab{border:1px solid #fff2;background:#ffffff0d;color:var(--m);padding:8px 16px;border-radius:99px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}.tab.on{background:var(--g);color:#fff;border-color:transparent}
+.lrow{display:flex;align-items:center;gap:12px}.icons{display:flex;gap:6px}.icons .ti{width:36px;height:36px}.urow{display:flex;gap:10px;align-items:center}.urow input{margin:6px 0}.uic{width:42px;height:42px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
 </style></head><body>
 <nav><b onclick="location.hash='#/'">MODZ PRO</b><div id="nav"></div></nav><main id="app"></main><footer>Made by Modz Pro</footer>
 <script>
@@ -70,44 +77,69 @@ const login=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).then(()=>loca
 
 
 const emsg=c=>({'auth/email-already-in-use':'This email is already registered. Log in instead.','auth/weak-password':'Password must be at least 6 characters.','auth/invalid-email':'Enter a valid email address.','auth/invalid-credential':'Wrong email or password.','auth/missing-password':'Enter your password.','auth/operation-not-allowed':'Email/Password sign-in is not enabled in Firebase yet.'})[c]||'Something went wrong. Try again.';
-function authBox(){let reg=true;const box=h('div',{class:'card',style:'max-width:420px'}),pw=()=>document.getElementById('pw').value;
- const draw=()=>box.replaceChildren(h('h2',{},reg?'Create your account':'Log in'),
-  ...(reg?[h('label',{},'Name'),h('input',{id:'nm',autocomplete:'name'})]:[]),h('label',{},'Email'),h('input',{id:'em',type:'email',autocomplete:'email'}),h('label',{},'Password (at least 6 characters)'),h('input',{id:'pw',type:'password',autocomplete:reg?'new-password':'current-password'}),
-  h('button',{class:'btn',onclick:async()=>{try{const e=val('em');if(reg){const n=val('nm');if(!n)return alert('Enter your name');const c=await A.createUserWithEmailAndPassword(auth,e,pw());await A.updateProfile(c.user,{displayName:n.slice(0,60)})}else await A.signInWithEmailAndPassword(auth,e,pw());location.hash='#/dash';route()}catch(x){alert(emsg(x.code))}}},reg?'Register':'Log in'),
-  h('button',{class:'btn ghost',onclick:login},'Continue with Google'),
-  h('p',{class:'m',style:'margin-top:10px'},reg?'Already have an account? ':'New here? ',h('a',{href:'#/',style:'color:#a78bfa;cursor:pointer',onclick:e=>{e.preventDefault();reg=!reg;draw()}},reg?'Log in':'Register')),
-  ...(reg?[]:[h('p',{class:'m'},h('a',{href:'#/',style:'color:#a78bfa',onclick:async e=>{e.preventDefault();try{await A.sendPasswordResetEmail(auth,val('em'));alert('Password reset email sent.')}catch(x){alert(emsg(x.code))}}},'Forgot password?'))]));
+const kind=u=>{try{const x=new URL(u).hostname.replace(/^www\./,'');if(/youtube\.com|youtu\.be/.test(x))return'youtube';if(/(^|\.)t\.me$|telegram\./.test(x))return'telegram'}catch{}return'website'};
+const LBL={youtube:'Watch on YouTube',telegram:'Join on Telegram',website:'Visit website'},BG={youtube:'#ef4444',telegram:'#229ed9',website:'#7c3aed'};
+const ICO={youtube:'<svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.8 15.2V8.8l5.7 3.2z"/></svg>',
+ telegram:'<svg viewBox="0 0 24 24" width="24" height="24"><path fill="#fff" d="M21.9 3.4 2.6 10.8c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3.2-15.1c.3-1.3-.5-1.9-1.4-1.5zM8.2 13.1l9.7-6.1c.5-.3.9-.1.5.2l-8.3 7.5-.3 3.3z"/></svg>',
+ website:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>'};
+const ic=t=>{const e=h('div',{class:'ti',style:`background:${BG[t]||BG.website}`});e.innerHTML=ICO[t]||ICO.website;return e};
+const copy=async t=>{try{await navigator.clipboard.writeText(t)}catch{const i=h('input',{value:t});document.body.append(i);i.select();document.execCommand('copy');i.remove()}alert('Link copied!')};
+const linkOf=id=>`${location.origin}${location.pathname}#/l/${id}`;
+
+function authBox(){let reg=true;const box=h('div',{class:'card auth'}),pw=()=>document.getElementById('pw').value;
+ const draw=()=>box.replaceChildren(h('h2',{},reg?'Create your account':'Welcome back'),h('p',{class:'m',style:'margin-bottom:14px'},reg?'Free to start. Takes a minute.':'Log in to manage your links.'),
+  h('div',{class:'seg'},h('button',{class:reg?'on':'',onclick:()=>{reg=true;draw()}},'Register'),h('button',{class:reg?'':'on',onclick:()=>{reg=false;draw()}},'Log in')),
+  ...(reg?[h('label',{},'Name'),h('input',{id:'nm',autocomplete:'name',placeholder:'Your name'})]:[]),h('label',{},'Email'),h('input',{id:'em',type:'email',autocomplete:'email',placeholder:'you@example.com'}),h('label',{},'Password'),h('input',{id:'pw',type:'password',autocomplete:reg?'new-password':'current-password',placeholder:'At least 6 characters'}),
+  h('button',{class:'btn wide',onclick:async()=>{try{const e=val('em');if(reg){const n=val('nm');if(!n)return alert('Enter your name');const c=await A.createUserWithEmailAndPassword(auth,e,pw());await A.updateProfile(c.user,{displayName:n.slice(0,60)})}else await A.signInWithEmailAndPassword(auth,e,pw());location.hash='#/dash';route()}catch(x){alert(emsg(x.code))}}},reg?'Create account':'Log in'),
+  h('div',{class:'or'},'or'),h('button',{class:'btn ghost wide',onclick:login},'Continue with Google'),
+  ...(reg?[]:[h('p',{class:'m',style:'margin-top:12px;text-align:center'},h('a',{href:'#/',style:'color:#a78bfa',onclick:async e=>{e.preventDefault();try{await A.sendPasswordResetEmail(auth,val('em'));alert('Password reset email sent.')}catch(x){alert(emsg(x.code))}}},'Forgot password?'))]));
  draw();return box}
-// ---------- Home ----------
-function home(){const ad=h('div');root.replaceChildren(h('h1',{},'Share your content. Grow with every unlock.'),h('p',{class:'m'},'Create a branded page, add tasks, and lock your downloads until visitors complete them.'),
- h('p',{style:'margin-top:18px'},real()?h('a',{class:'btn',href:'#/dash'},'Open dashboard'):authBox()),ad);ads('homepage',ad)}
+
+function home(){const ad=h('div');root.replaceChildren(h('div',{class:'hero'},h('div',{},h('h1',{},'Share your content. Grow with every unlock.'),h('p',{class:'m'},'Create a link, add your channels, and unlock your content when visitors complete the steps.'),
+ h('div',{class:'feat'},...['Your own branded link','YouTube, Telegram and website steps','Views and unlocks in your dashboard'].map(t=>h('div',{class:'fi'},'✓  '+t)))),
+ real()?h('div',{class:'card auth'},h('h2',{},'Welcome back'),h('p',{class:'m',style:'margin:8px 0 14px'},'Your dashboard is ready.'),h('a',{class:'btn wide',href:'#/dash'},'Open dashboard')):authBox()),ad);ads('homepage',ad)}
 
 // ---------- Dashboard ----------
-async function dash(){if(!real())return location.hash='#/';const u=auth.currentUser,c=await getDoc(doc(db,'creators',u.uid));
- if(!c.exists())return root.replaceChildren(h('div',{class:'card'},h('h2',{},'Pick your username'),...F('un','Username (a-z, 0-9, _; 3-20)'),...F('br','Brand name'),
-  h('button',{class:'btn',onclick:async()=>{const n=val('un').toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(n))return alert('Invalid username');
-   const s=await settings();if(s.registrationOpen===false)return alert('Registration is closed');
-   try{await setDoc(doc(db,'usernames',n),{uid:u.uid});await setDoc(doc(db,'creators',u.uid),{username:n,brand:val('br').slice(0,60),bio:'',views:0,status:'active',createdAt:ts()});
-    await setDoc(doc(db,'users',u.uid),{email:u.email,name:u.displayName,photo:u.photoURL,createdAt:ts()},{merge:true});dash()}catch{alert('Username already taken')}}},'Create my page')));
- const d=c.data(),items=(await getDocs(query(collection(db,'lockedContent'),where('uid','==',u.uid)))).docs.map(x=>({id:x.id,...x.data()}));
- const sum=k=>items.reduce((a,i)=>a+(i[k]||0),0),link=`${location.origin}${location.pathname}#/c/${d.username}`,tl=h('div');
- const addT=()=>{if(tl.children.length>=3)return alert('Max 3 tasks');tl.append(h('div',{class:'task'},h('input',{placeholder:'Task title',class:'tt'}),h('input',{placeholder:'https://…',class:'tu'}),h('select',{class:'ty'},...['youtube','telegram','website','sponsor','read'].map(x=>h('option',{value:x},x)))))};addT();
- const st=(l,n)=>h('div',{class:'card'},h('b',{},n),h('span',{class:'m'},l));
- let logoV=d.logo||'',coverV=d.cover||'';const lp=h('div',{class:'pv',style:'width:84px;border-radius:50%'}),cp=h('div',{class:'pv',style:'height:120px'});
- if(logoV)lp.style.backgroundImage=css(logoV);if(coverV)cp.style.backgroundImage=css(coverV);
- root.replaceChildren(
-  h('div',{class:'card'},h('h2',{},'Overview'),h('p',{class:'m'},'Your page:'),h('a',{href:link},link)),
-  h('div',{class:'grid'},st('Page views',d.views||0),st('Content items',items.length),st('Unlock attempts',sum('attempts')),st('Successful unlocks',sum('unlocks'))),
-  h('div',{class:'card'},h('h2',{},'Branding'),...F('b2','Brand name',d.brand),...F('bio','Description',d.bio||'','textarea'),h('label',{},'App / brand logo'),lp,h('button',{class:'btn ghost',onclick:async()=>{logoV=await pick(256);lp.style.backgroundImage=css(logoV)}},'Upload logo'),
-   h('br'),h('label',{},'Cover image'),cp,h('button',{class:'btn ghost',onclick:async()=>{coverV=await pick(1000);cp.style.backgroundImage=css(coverV)}},'Upload cover'),h('br'),...F('c1','Gradient color 1',d.bg1||'#7c3aed'),...F('c2','Gradient color 2',d.bg2||'#3b82f6'),...F('promo','Promotional text',d.promo||''),...F('links','Social links (one https URL per line)',(d.links||[]).join('\n'),'textarea'),
-   h('button',{class:'btn',onclick:async()=>{await updateDoc(doc(db,'creators',u.uid),{username:d.username,brand:val('b2').slice(0,60),bio:val('bio').slice(0,500),logo:logoV,cover:coverV,bg1:hex(val('c1'))?val('c1'):'#7c3aed',bg2:hex(val('c2'))?val('c2'):'#3b82f6',promo:val('promo').slice(0,200),links:val('links').split('\n').map(x=>x.trim()).filter(x=>/^https?:\/\//.test(x)).slice(0,8)});alert('Saved')}},'Save branding')),
-  h('div',{class:'card'},h('h2',{},'Add locked content'),...F('ct','Title'),...F('cd','Short description'),...F('cu','Secret link (download / video / file URL)'),h('h3',{},'Promotional tasks'),tl,h('button',{class:'btn ghost',onclick:addT},'Add task'),
-   h('button',{class:'btn',onclick:async()=>{const tasks=[...tl.children].map((r,i)=>({id:'t'+i,title:r.querySelector('.tt').value.trim().slice(0,80),url:safe(r.querySelector('.tu').value.trim()),type:r.querySelector('.ty').value})).filter(x=>x.title&&x.url!=='#');
-    if(!val('ct')||safe(val('cu'))==='#'||!tasks.length)return alert('Add a title, a valid secret link and at least one task');
-    const ref=doc(collection(db,'lockedContent'));await setDoc(ref,{uid:u.uid,title:val('ct').slice(0,100),desc:val('cd').slice(0,300),tasks,status:'active',attempts:0,unlocks:0,createdAt:ts()});
-    await setDoc(doc(db,'lockedContent',ref.id,'private','secret'),{url:safe(val('cu'))});dash()}},'Publish content')),
-  h('div',{class:'card'},h('h2',{},'My content'),...(items.length?items.map(i=>h('div',{class:'task'},h('span',{},i.title),h('span',{class:'m'},`${i.unlocks||0} unlocks`),
-   h('button',{class:'btn ghost',onclick:async()=>{if(confirm('Delete this content?')){await deleteDoc(doc(db,'lockedContent',i.id,'private','secret'));await deleteDoc(doc(db,'lockedContent',i.id));dash()}}},'Delete'))):[h('p',{class:'m'},'No content yet. Add your first locked item above.')])))}
+let tab='overview',edit=null;
+function setup(u){root.replaceChildren(h('div',{class:'card auth',style:'margin:30px auto'},h('h2',{},'Choose your username'),h('p',{class:'m',style:'margin:6px 0 12px'},'This becomes your page address.'),h('label',{},'Username (a-z, 0-9, _)'),h('input',{id:'un'}),h('label',{},'Your name'),h('input',{id:'br',value:u.displayName||''}),
+ h('button',{class:'btn wide',onclick:async()=>{const n=val('un').toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(n))return alert('Use 3-20 letters, numbers or _');const st=await settings();if(st.registrationOpen===false)return alert('Registration is closed');
+  try{await setDoc(doc(db,'usernames',n),{uid:u.uid});await setDoc(doc(db,'creators',u.uid),{username:n,brand:val('br').slice(0,60)||n,bio:'',views:0,status:'active',createdAt:ts()});await setDoc(doc(db,'users',u.uid),{email:u.email,name:u.displayName||'',photo:u.photoURL||'',createdAt:ts()},{merge:true});dash()}catch{alert('Username already taken')}}},'Continue')))}
+async function dash(){if(!real())return location.hash='#/';const u=auth.currentUser,cs=await getDoc(doc(db,'creators',u.uid));if(!cs.exists())return setup(u);
+ const d=cs.data(),items=(await getDocs(query(collection(db,'lockedContent'),where('uid','==',u.uid)))).docs.map(x=>({id:x.id,...x.data()})),sum=k=>items.reduce((a,i)=>a+(i[k]||0),0);
+ const T=[['overview','Overview'],['profile','Profile'],['create','Create link'],['links','My links'],['account','Account']];
+ const bar=h('div',{class:'tabs'},...T.map(([k,l])=>h('button',{class:'tab'+(tab===k?' on':''),onclick:()=>{tab=k;if(k!=='create')edit=null;dash()}},l)));
+ const st=(l,n)=>h('div',{class:'card'},h('b',{},n),h('span',{class:'m'},l)),go=(k)=>{tab=k;dash()},pageLink=`${location.origin}${location.pathname}#/c/${d.username}`;
+ const V={};
+ V.overview=()=>h('div',{},h('div',{class:'grid'},st('Page views',d.views||0),st('Links',items.length),st('Unlock attempts',sum('attempts')),st('Successful unlocks',sum('unlocks'))),
+  h('div',{class:'card'},h('h3',{},'Your profile page'),h('p',{class:'m'},pageLink),h('button',{class:'btn',onclick:()=>copy(pageLink)},'Copy page link'),h('button',{class:'btn ghost',onclick:()=>go('create')},'Create a link')));
+ V.profile=()=>{let lv=d.logo||'',cv=d.cover||'';const lp=h('div',{class:'pv',style:'width:96px;height:96px;border-radius:50%'}),cp=h('div',{class:'pv',style:'height:130px'});if(lv)lp.style.backgroundImage=css(lv);if(cv)cp.style.backgroundImage=css(cv);
+  return h('div',{class:'card'},h('h3',{},'Profile'),h('p',{class:'m',style:'margin-bottom:10px'},'Your photo and name appear on every link you create.'),h('label',{},'Profile photo'),lp,h('button',{class:'btn ghost',onclick:async()=>{lv=await pick(256);lp.style.backgroundImage=css(lv)}},'Upload photo'),
+   h('br'),h('label',{},'Banner'),cp,h('button',{class:'btn ghost',onclick:async()=>{cv=await pick(1000);cp.style.backgroundImage=css(cv)}},'Upload banner'),h('br'),
+   h('label',{},'Name'),h('input',{id:'b2',value:d.brand||''}),h('label',{},'About you'),h('textarea',{id:'bio'},d.bio||''),h('label',{},'Social links (one https link per line)'),h('textarea',{id:'lk'},(d.links||[]).join('\n')),
+   h('button',{class:'btn',onclick:async()=>{await updateDoc(doc(db,'creators',u.uid),{brand:val('b2').slice(0,60),bio:val('bio').slice(0,500),logo:lv,cover:cv,links:val('lk').split('\n').map(x=>x.trim()).filter(x=>/^https?:\/\//.test(x)).slice(0,8)});alert('Profile saved');dash()}},'Save profile'))};
+ V.create=()=>{const e=edit,box=h('div',{class:'card'}),pv=h('div',{class:'lrow'},h('div',{class:'pv',style:'width:54px;height:54px;border-radius:50%;margin:0;'+(d.logo?`background-image:${css(d.logo)}`:'')}),h('div',{},h('b',{},d.brand||d.username),h('div',{class:'m'},'Profile photo and name are used automatically')));
+  const inputs=[0,1,2].map(i=>{const wrap=h('div',{class:'urow'}),ico=h('div',{class:'uic'}),inp=h('input',{id:'k'+(i+1),placeholder:i?'Another link (optional)':'Link 1 (required): YouTube, Telegram or website',value:e?.tasks?.[i]?.url||''});
+   const sync=()=>{const v=inp.value.trim();ico.replaceChildren(v?ic(kind(v)):h('span',{class:'m'},'+'))};inp.oninput=sync;sync();wrap.append(ico,inp);return wrap});
+  box.append(h('h3',{},e?'Edit link':'Create link'),pv,h('label',{},'Link name (optional, defaults to your profile name)'),h('input',{id:'ct',value:e?.title&&e.title!==d.brand?e.title:'',placeholder:d.brand||''}),h('label',{},'Description (optional)'),h('input',{id:'cd',value:e?.desc||''}),
+   h('label',{},'Steps for visitors (1 required, up to 3). The icon is picked from the link.'),...inputs,h('label',{},'Unlocked content link (what visitors get)'),h('input',{id:'sec',placeholder:'https://…'}),
+   h('button',{class:'btn',onclick:async()=>{const urls=[1,2,3].map(i=>val('k'+i)).filter(Boolean),sec=safe(val('sec'));if(!urls.length||urls.some(x=>safe(x)==='#'))return alert('Add at least one valid step link (https://…)');if(sec==='#')return alert('Enter the link to unlock (https://…)');
+    const tasks=urls.map((x,i)=>({id:'t'+i,type:kind(x),title:LBL[kind(x)],url:safe(x)})),data={title:val('ct').slice(0,100)||d.brand||d.username,desc:val('cd').slice(0,300),tasks};
+    if(e){await updateDoc(doc(db,'lockedContent',e.id),data);await setDoc(doc(db,'lockedContent',e.id,'private','secret'),{url:sec});edit=null}
+    else{const r=doc(collection(db,'lockedContent'));await setDoc(r,{...data,uid:u.uid,status:'active',attempts:0,unlocks:0,createdAt:ts()});await setDoc(doc(db,'lockedContent',r.id,'private','secret'),{url:sec});copy(linkOf(r.id))}
+    tab='links';dash()}},e?'Save changes':'Create link'),e?h('button',{class:'btn ghost',onclick:()=>{edit=null;go('links')}},'Cancel'):'');
+  if(e)getDoc(doc(db,'lockedContent',e.id,'private','secret')).then(x=>{const i=document.getElementById('sec');if(i&&x.exists())i.value=x.data().url}).catch(()=>{});return box};
+ V.links=()=>items.length?h('div',{},...items.map(i=>h('div',{class:'card'},h('div',{class:'lrow'},h('div',{class:'icons'},...(i.tasks||[]).map(t=>ic(t.type))),h('div',{style:'flex:1;min-width:0'},h('b',{},i.title),h('div',{class:'m'},`${i.unlocks||0} unlocks · ${i.attempts||0} attempts`))),
+  h('p',{class:'m',style:'word-break:break-all;margin:8px 0'},linkOf(i.id)),h('button',{class:'btn',onclick:()=>copy(linkOf(i.id))},'Copy link'),h('a',{class:'btn ghost',href:linkOf(i.id),target:'_blank'},'Open'),h('button',{class:'btn ghost',onclick:()=>{edit=i;tab='create';dash()}},'Edit'),
+  h('button',{class:'btn ghost',onclick:async()=>{if(confirm('Delete this link?')){await deleteDoc(doc(db,'lockedContent',i.id,'private','secret'));await deleteDoc(doc(db,'lockedContent',i.id));dash()}}},'Delete')))):
+  h('div',{class:'card',style:'text-align:center'},h('h3',{},'No links yet'),h('p',{class:'m',style:'margin:6px 0 12px'},'Create your first link and share it.'),h('button',{class:'btn',onclick:()=>go('create')},'Create link'));
+ V.account=()=>h('div',{class:'card'},h('h3',{},'Account'),h('p',{class:'m'},'Email'),h('p',{},u.email||'-'),h('p',{class:'m',style:'margin-top:10px'},'Username'),h('p',{},'@'+d.username),h('p',{class:'m',style:'margin-top:10px'},'Member since'),h('p',{},d.createdAt?.toDate?d.createdAt.toDate().toLocaleDateString():'-'),h('button',{class:'btn ghost',onclick:()=>A.signOut(auth).then(()=>location.hash='#/')},'Log out'));
+ root.replaceChildren(bar,V[tab]())}
+
+async function linkPage(id){root.classList.add('cr');if(!auth.currentUser)await A.signInAnonymously(auth);
+ const sn=await getDoc(doc(db,'lockedContent',id));if(!sn.exists()||sn.data().status!=='active')return root.replaceChildren(h('h1',{},'Link not found'));
+ const x=sn.data(),c=(await getDoc(doc(db,'creators',x.uid))).data()||{};if(c.status==='suspended')return root.replaceChildren(h('h1',{},'Page unavailable'));
+ const cover=h('div',{class:'cover'}),logo=h('div',{class:'logo'});if(c.cover)cover.style.backgroundImage=css(c.cover);if(c.logo)logo.style.backgroundImage=css(c.logo);const ad=h('div');
+ root.replaceChildren(cover,logo,h('h1',{style:'font-size:2rem'},c.brand||''),h('p',{class:'m'},c.bio||''),card(id,x),ad);ads('landing',ad)}
 
 // ---------- Creator landing page + unlock ----------
 async function creator(name){root.classList.add('cr');if(!auth.currentUser)await A.signInAnonymously(auth);
@@ -133,12 +165,12 @@ function card(id,c){const me=auth.currentUser.uid,done=new Set(),n=c.tasks.lengt
   b.onclick=async()=>{b.disabled=true;try{try{await setDoc(ref,{uid:me,cid:id,tid:t.id,startedAt:ts(),done:false})}catch{}
    window.open(safe(t.url),'_blank','noopener');let s=10;b.textContent=`Wait ${s}s`;const iv=setInterval(()=>{s--;b.textContent=`Wait ${s}s`;if(s<=0){clearInterval(iv);b.disabled=false;b.textContent='Continue';
     b.onclick=async()=>{b.disabled=true;try{const cur=(await getDoc(ref)).data();await updateDoc(ref,{uid:me,cid:id,tid:t.id,startedAt:cur.startedAt,done:true,doneAt:ts()});finish()}catch{b.textContent='Try again';b.disabled=false}}}},1000)}catch{b.textContent='Try again';b.disabled=false}};
-  row.append(h('div',{class:'ti',style:`background:${ti[1]}`},ti[0]),h('div',{class:'tx'},h('b',{},t.title),h('small',{class:'m'},ti[2])),b);return row});
+  row.append(ic(t.type),h('div',{class:'tx'},h('b',{},t.title),h('small',{class:'m'},ti[2])),b);return row});
  return h('div',{class:'card ul'},h('div',{class:'prev'},h('div',{class:'lk'},'🔒')),h('h2',{},c.title),h('p',{class:'m'},c.desc||''),h('div',{class:'ph'},h('span',{class:'m'},'Progress'),plab),h('div',{class:'pbar'},fill),...rows,ub,res)}
 
 // ---------- Router ----------
 async function route(){root.classList.remove('cr');navbar();settings();const p=location.hash.replace(/^#\/?/,'');
- try{if(p.startsWith('c/'))await creator(decodeURIComponent(p.slice(2)));else if(p==='dash')await dash();else home()}catch(e){root.replaceChildren(h('p',{class:'m'},'Something went wrong. Please refresh.'))}}
+ try{if(p.startsWith('l/'))await linkPage(decodeURIComponent(p.slice(2)));else if(p.startsWith('c/'))await creator(decodeURIComponent(p.slice(2)));else if(p==='dash')await dash();else home()}catch(e){root.replaceChildren(h('p',{class:'m'},'Something went wrong. Please refresh.'))}}
 addEventListener('hashchange',route);route();A.onAuthStateChanged(auth,()=>route());
 if(app.options.apiKey==='YOUR_API_KEY')document.body.prepend(h('div',{class:'bar'},'Setup needed: paste your Firebase config near the top of this file (search for YOUR_API_KEY). Login and saving will not work until then.'));
 </script>
