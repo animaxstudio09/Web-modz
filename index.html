@@ -215,18 +215,34 @@ async function creator(name){root.classList.add('cr');if(!auth.currentUser)await
  if(items.empty)root.append(h('p',{class:'m'},'Nothing here yet.'));items.forEach(x=>root.append(card(x.id,x.data(),c.brand)))}
 const BTN={youtube:'Subscribe',telegram:'Join',whatsapp:'Join',facebook:'Follow',instagram:'Follow',tiktok:'Follow',twitter:'Follow',discord:'Join',website:'Visit'};
 const TI={youtube:['▶','#ef4444','Watch on YouTube'],telegram:['✈','#229ed9','Join on Telegram'],website:['🌐','#7c3aed','Visit website'],whatsapp:['💬','#25d366','Join on WhatsApp'],facebook:['f','#1877f2','Follow on Facebook'],instagram:['◎','#e1306c','Follow on Instagram'],tiktok:['♪','#111','Follow on TikTok'],twitter:['✕','#111','Follow on X'],discord:['💬','#5865f2','Join on Discord'],sponsor:['★','#f59e0b','Visit sponsor'],read:['📖','#10b981','Read page']};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function card(id,c,brand){if((c.expiresAt?.toMillis&&c.expiresAt.toMillis()<Date.now())||(c.maxUnlocks>0&&(c.unlocks||0)>=c.maxUnlocks))return h('div',{class:'card'},h('h3',{},c.title),h('p',{class:'m'},'This link has ended.'));const me=auth.currentUser.uid,done=new Set(),n=c.tasks.length,res=h('div'),fill=h('div',{class:'pfill'}),plab=h('b',{},`0 / ${n}`);
  const ub=h('button',{class:'unl',disabled:'true'},'🔒 Complete tasks to unlock');
  const upd=()=>{fill.style.width=(done.size/n*100)+'%';plab.textContent=`${done.size} / ${n}`;if(done.size>=n){ub.removeAttribute('disabled');ub.textContent='🔓 Unlock now';ub.classList.add('ready')}};
- ub.onclick=async()=>{ub.disabled=true;updateDoc(doc(db,'lockedContent',id),{attempts:increment(1)}).catch(()=>{});
-  try{const s=await getDoc(doc(db,'lockedContent',id,'private','secret'));ub.remove();res.replaceChildren(h('div',{class:'okb'},h('div',{class:'chk'},'✓'),h('h3',{},'Unlocked!'),h('p',{class:'m',style:'margin-bottom:12px'},'Your content is ready.'),h('a',{class:'btn',href:safe(s.data().url),target:'_blank',rel:'noopener'},'Open content')));updateDoc(doc(db,'lockedContent',id),{unlocks:increment(1)}).catch(()=>{});bump(c.uid,'unlocks');try{confetti()}catch{}more(res,c.uid,id)}
-  catch(er){console.error(er);res.textContent=er.code==='permission-denied'?'Could not unlock yet. Make sure every step shows Visited, then try again. If this keeps happening, the site owner needs to re-publish the Firestore rules.':'Something went wrong ('+(er.code||er.message)+'). Try again.';ub.disabled=false}};
+ // Unlock button: one click -> goes straight to the content link
+ let going=false;
+ ub.onclick=async()=>{if(going)return;going=true;ub.disabled=true;ub.textContent='Opening…';
+  try{const s=await getDoc(doc(db,'lockedContent',id,'private','secret'));const go=safe(s.data().url);if(go==='#')throw new Error('invalid link');
+   // save counters first (max 1.5s wait) so they are not lost when the page changes
+   bump(c.uid,'unlocks');
+   await Promise.race([Promise.all([updateDoc(doc(db,'lockedContent',id),{attempts:increment(1)}).catch(()=>{}),updateDoc(doc(db,'lockedContent',id),{unlocks:increment(1)}).catch(()=>{})]),wait(1500)]);
+   try{confetti()}catch{}
+   ub.remove();res.replaceChildren(h('div',{class:'okb'},h('div',{class:'chk'},'✓'),h('h3',{},'Unlocked!'),h('p',{class:'m',style:'margin-bottom:12px'},'Opening your content…'),h('a',{class:'btn',href:go},'Open content')));
+   location.href=go}
+  catch(er){console.error(er);res.textContent=er.code==='permission-denied'?'Could not unlock yet. Make sure every step shows Visited, then try again. If this keeps happening, the site owner needs to re-publish the Firestore rules.':'Something went wrong ('+(er.code||er.message)+'). Try again.';ub.disabled=false;ub.textContent='🔓 Unlock now';going=false}};
  const rows=c.tasks.map(t=>{const ref=doc(db,'taskCompletions',`${me}_${id}_${t.id}`),ty=kind(t.url),ti=TI[ty]||TI.website,b=h('button',{class:'tb'},BTN[ty]||'Visit'),row=h('div',{class:'trow'});
-  const finish=()=>{done.add(t.id);b.textContent='Visited ✓';b.disabled=true;b.className='tb dn';upd()};
+  const finish=()=>{done.add(t.id);b.textContent='Visited ✓';b.disabled=true;b.className='tb dn';b.style.background='';upd()};
   getDoc(ref).then(s=>{if(s.exists()&&s.data().done)finish()}).catch(()=>{});
-  b.onclick=async()=>{b.disabled=true;updateDoc(doc(db,'lockedContent',id),{clicks:increment(1)}).catch(()=>{});bump(c.uid,'clicks');try{try{await setDoc(ref,{uid:me,cid:id,tid:t.id,startedAt:ts(),done:false})}catch{}
-   window.open(safe(t.url),'_blank','noopener');let s=10;b.textContent=`Wait ${s}s`;const iv=setInterval(()=>{s--;b.textContent=`Wait ${s}s`;b.style.background=`linear-gradient(90deg,#7c3aed ${(10-s)*10}%,#ffffff22 ${(10-s)*10}%)`;if(s<=0){clearInterval(iv);b.disabled=false;b.style.background='';b.textContent='Continue';
-    b.onclick=async()=>{b.disabled=true;try{const cur=(await getDoc(ref)).data();await updateDoc(ref,{uid:me,cid:id,tid:t.id,startedAt:cur.startedAt,done:true,doneAt:ts()});finish()}catch{b.textContent='Try again';b.disabled=false}}}},1000)}catch{b.textContent='Try again';b.disabled=false}};
+  // Auto verify after the 10s wait: no extra confirm button needed
+  const complete=async()=>{b.textContent='Verifying…';b.style.background='';
+   for(let k=0;k<8;k++){try{const cur=(await getDoc(ref)).data();await updateDoc(ref,{uid:me,cid:id,tid:t.id,startedAt:cur.startedAt,done:true,doneAt:ts()});return finish()}catch{await wait(1500)}}
+   b.textContent='Try again';b.disabled=false;delete b.dataset.run};
+  b.onclick=async()=>{if(b.dataset.run)return;b.dataset.run='1';b.disabled=true;
+   // open the link right away inside the click so mobile browsers do not block it
+   window.open(safe(t.url),'_blank','noopener');
+   updateDoc(doc(db,'lockedContent',id),{clicks:increment(1)}).catch(()=>{});bump(c.uid,'clicks');
+   try{await setDoc(ref,{uid:me,cid:id,tid:t.id,startedAt:ts(),done:false})}catch{}
+   const t0=Date.now(),tick=()=>{const el=Date.now()-t0;if(el>=10300){clearInterval(iv);complete();return}const p=Math.min(100,el/100);b.textContent=`Wait ${Math.max(1,Math.ceil((10000-el)/1000))}s`;b.style.background=`linear-gradient(90deg,#7c3aed ${p}%,#ffffff22 ${p}%)`},iv=setInterval(tick,250);tick()};
   row.append(ic(ty),h('div',{class:'tx'},h('b',{},LBL[ty]),h('small',{class:'m'},ti[2])),b);return row});
  return h('div',{class:'card ul'},...(brand&&c.title===brand?[]:[h('h2',{},c.title)]),...(c.desc?[h('p',{class:'m'},c.desc)]:[]),...(c.updatedAt?.toDate?[h('p',{class:'m',style:'font-size:.78rem'},'Updated '+c.updatedAt.toDate().toLocaleDateString())]:[]),h('div',{class:'ph'},h('span',{class:'m'},'Progress'),plab),h('div',{class:'pbar'},fill),...rows,h('p',{class:'m',style:'font-size:.78rem'},'Steps are timed visits. MODZ PRO does not verify that you subscribed, joined or followed.'),ub,res)}
 
@@ -266,7 +282,7 @@ async function notifs(){if(!real())return location.hash='#/';await loadFol();con
   ...list.slice(0,20).map(x=>h('div',{class:'card lrow'},h('div',{style:'flex:1'},h('b',{},(cm[x.uid]?.brand||'A creator')+' posted: '+x.title),h('div',{class:'m'},x.createdAt?.toDate?x.createdAt.toDate().toLocaleDateString():'')),h('a',{class:'btn sm',href:'#/l/'+x.id},'Open')))];
  root.replaceChildren(h('h2',{style:'margin-bottom:10px'},'Notifications'),...(rows.length?rows:[h('div',{class:'card',style:'text-align:center'},h('h3',{},'No notifications yet'),h('p',{class:'m',style:'margin:6px 0 12px'},'Follow creators to see their new content here.'),h('a',{class:'btn',href:'#/explore'},'Explore'))]))}
 function help(){root.replaceChildren(h('h2',{style:'margin-bottom:10px'},'Help & support'),
- ...[['How do unlocks work?','Open a step, wait 10 seconds, then press Continue. When all steps are done, Unlock now becomes available.'],['Does MODZ PRO verify my subscription?','No. Steps are timed visits only. We do not verify that you subscribed, joined or followed.'],['A link is broken or misleading','Open the content page and press Report.']].map(([q,a])=>h('div',{class:'card'},h('b',{},q),h('p',{class:'m',style:'margin-top:6px'},a))))}
+ ...[['How do unlocks work?','Press a step button, finish the action, and wait 10 seconds. The step is verified automatically. When all steps are done, press Unlock now and you go straight to the content.'],['Does MODZ PRO verify my subscription?','No. Steps are timed visits only. We do not verify that you subscribed, joined or followed.'],['A link is broken or misleading','Open the content page and press Report.']].map(([q,a])=>h('div',{class:'card'},h('b',{},q),h('p',{class:'m',style:'margin-top:6px'},a))))}
 
 // ---------- Extras: stats, badges, legal ----------
 const vb=c=>c&&c.verified===true?h('span',{class:'vb',title:'Verified creator'},'✓'):'';
@@ -275,7 +291,6 @@ const badges=x=>{const r=[];if(x.createdAt?.toMillis&&Date.now()-x.createdAt.toM
 const dkey=(d=new Date())=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
 const bump=(uid,f)=>{if(uid)setDoc(doc(db,'creators',uid,'daily',dkey()),{[f]:increment(1)},{merge:true}).catch(()=>{})};
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cl=['#7c3aed','#3b82f6','#a78bfa','#4ade80','#fbbf24'];for(let i=0;i<40;i++){const e=h('i',{class:'cf',style:`left:${Math.random()*100}vw;background:${cl[i%5]};animation-delay:${Math.random()*.4}s`});document.body.append(e);setTimeout(()=>e.remove(),2200)}}
-async function more(el,uid,id){try{const q=await getDocs(query(collection(db,'lockedContent'),where('uid','==',uid),where('status','==','active'),limit(4))),r=q.docs.filter(d=>d.id!==id).slice(0,3);if(!r.length)return;el.append(h('div',{style:'padding:0 0 18px'},h('b',{},'More from this creator'),...r.map(d=>h('div',{class:'task'},h('span',{},d.data().title),h('a',{class:'btn ghost sm',href:'#/l/'+d.id},'Open')))))}catch{}}
 async function counts(el){try{const a=await S.getCountFromServer(query(collection(db,'creators'),where('status','==','active'))),b=await S.getCountFromServer(query(collection(db,'lockedContent'),where('status','==','active')));el.replaceChildren(h('div',{class:'card'},h('b',{},a.data().count),h('span',{class:'m'},'Creators')),h('div',{class:'card'},h('b',{},b.data().count),h('span',{class:'m'},'Active links')))}catch{}}
 const LEGAL={privacy:['Privacy Policy',['MODZ PRO stores the details you give when you sign up (name, email and profile photo) using Firebase Authentication and Firestore.','Creators links, profile details and uploaded images are stored so pages can work. A visitor step progress is stored so the unlock can be checked.','Counters (views, clicks and unlocks) are stored per link and per day. Your theme, language, recent views and search history stay in your own browser and you can clear them at any time.','We use Google Fonts and Firebase, which are run by Google. Advertisements, if shown, open external sites that have their own policies.','To ask for your data to be removed, use the Contact page.']],
  terms:['Terms',['You are responsible for the links and content you publish. Do not publish illegal, harmful, misleading or copyrighted content you have no right to share.','Steps are timed visits. MODZ PRO does not verify that a visitor subscribed, joined or followed on another platform.','We may remove content or suspend accounts that break these terms or are reported as harmful.','MODZ PRO is provided as is. Links lead to third-party sites that we do not control.']]};
